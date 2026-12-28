@@ -1,16 +1,16 @@
 import { AnimatedElement } from "@/app/components/ui/AnimatedElement"
 
-export const WorkHero: React.FC = () => {
+export const WorkHero: React.FC<{ locale?: "fr" | "en" }> = ({ locale = "fr" }) => {
   return (
     <div className="inside-container-large">
       <div className="flex flex-col items-center gap-6 max-md:px-5.5">
         <h1 className="xs:text-5xl relative z-5 text-center text-4xl leading-none font-medium tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
           <AnimatedElement element="span" offsetPx={20} fadeDirection="left" className="inline-block">
-            Mes
+            {locale === "en" ? "My" : "Mes"}
           </AnimatedElement>{" "}
           <br />
           <AnimatedElement element="span" offsetPx={40} delay={0.2} fadeDirection="top" className="inline-block">
-            Projets
+            {locale === "en" ? "Projects" : "Projets"}
           </AnimatedElement>
         </h1>
         <AnimatedElement
@@ -18,7 +18,7 @@ export const WorkHero: React.FC = () => {
           delay={0.6}
           className="max-w-xs text-center text-sm leading-tight tracking-tight text-slate-700 md:max-w-sm md:pr-4 md:text-base"
         >
-          Une sélection de ce que j&apos;ai vraiment construit — apps mobiles, sites web, backends, outils IA. Des produits concrets, livrés proprement.
+          {locale === "en" ? "A selection of things I’ve built — mobile apps, websites, backends and AI tools. Real products, thoughtfully delivered." : "Une sélection de ce que j’ai vraiment construit — apps mobiles, sites web, backends, outils IA. Des produits concrets, livrés proprement."}
         </AnimatedElement>
       </div>
     </div>

@@ -7,7 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Filter out routes that contain hash symbols (scroll links)
   const allRoutes = flatSlugs.filter((route) => typeof route === "string" && !route.includes("#"))
 
-  return allRoutes.map((url) => ({
+  return [...allRoutes, ...allRoutes.map((url) => `/en${url === "/" ? "" : url}`)].map((url) => ({
     url: DOMAIN_URL + url,
     lastModified: new Date().toISOString(),
     priority: url === "/" ? 1.0 : 0.8,

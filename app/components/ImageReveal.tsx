@@ -1,7 +1,7 @@
 import Image, { ImageProps } from "next/image"
 import { ReactElement } from "react"
 import { Socials } from "./Socials"
-import { socialLinks } from "./Footer/FooterV2"
+import { socialLinks } from "../data/social-links"
 import { MotionDiv } from "../utils/lazy-ui"
 
 interface ImageRevealProps extends Omit<ImageProps, "placeholder"> {

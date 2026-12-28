@@ -6,7 +6,7 @@ import { MotionButton, MotionDiv } from "@/app/utils/lazy-ui"
 import { SITE_NAP } from "@/config/siteConfig"
 import { Icon } from "../Icon"
 
-export const CallToActionButton = () => {
+export const CallToActionButton = ({ locale = "fr" }: { locale?: "fr" | "en" }) => {
   const buttonVariants: Variants = {
     initial: {
       opacity: 0,
@@ -60,7 +60,7 @@ export const CallToActionButton = () => {
   }
 
   return (
-    <a href={SITE_NAP.profiles.github} target="_blank" rel="noopener" aria-label="Austin Serb's GitHub">
+    <a href={SITE_NAP.profiles.github} target="_blank" rel="noopener" aria-label={locale === "en" ? "Issa MIGAN’s GitHub" : "GitHub d’Issa MIGAN"}>
       <MotionButton
         initial="initial"
         animate="animate"
@@ -84,7 +84,7 @@ export const CallToActionButton = () => {
             />
           </MotionDiv>
         </div>
-        See My Github
+        {locale === "en" ? "See my GitHub" : "Voir mon GitHub"}
       </MotionButton>
     </a>
   )

@@ -1,6 +1,7 @@
 import { HeroScrollClick } from "./HeroScrollClick"
 import { ActivityDot } from "./ui/ActivityDot"
 import { CallToActionButton } from "./ui/CallToActionButton"
+import { CVDownloadLink } from "./CVDownloadLink"
 import { MotionDiv, MotionH1, MotionP, MotionSpan } from "@/app/utils/lazy-ui"
 
 const fadeUp = (delay: number) => ({
@@ -9,7 +10,7 @@ const fadeUp = (delay: number) => ({
   transition: { duration: 0.5, delay, ease: [0.2, 0.65, 0.3, 0.9] as const },
 })
 
-export const HeroV2 = () => {
+export const HeroV2 = ({ locale = "fr" }: { locale?: "fr" | "en" }) => {
   return (
     <section className="mx-auto max-w-6xl pt-25 sm:pt-28 md:pt-32">
       <div className="inside relative flex [flex:1.5_0_0px] px-5.5 pb-12 md:px-11 md:pb-24">
@@ -20,7 +21,7 @@ export const HeroV2 = () => {
             className="z-2 inline-flex items-center gap-2 self-start rounded-full border border-gray-100 bg-white px-3 py-2 text-xs font-medium shadow-lg"
           >
             <ActivityDot />
-            Cotonou, Bénin 🇧🇯
+            Cotonou, Benin 🇧🇯
           </MotionSpan>
 
           <MotionH1
@@ -33,12 +34,14 @@ export const HeroV2 = () => {
           </MotionH1>
 
           <MotionP {...fadeUp(0.35)} className="max-w-xs text-sm leading-snug tracking-tight text-slate-700 md:max-w-sm md:pr-4 md:text-base">
-            <strong className="font-semibold text-slate-900">Je transforme des idées en produits simples qui tiennent en prod.</strong> Développeur FullStack Web & Mobile, disponible en{" "}
+            <strong className="font-semibold text-slate-900">{locale === "en" ? "I turn ideas into simple products built to work in production." : "Je transforme des idées en produits simples qui tiennent en prod."}</strong>{" "}
+            {locale === "en" ? "Full Stack Web & Mobile Developer, available for " : "Développeur FullStack Web & Mobile, disponible en "}
             <span className="text-nowrap text-slate-900 font-medium">freelance / remote</span>
           </MotionP>
 
-          <MotionDiv {...fadeUp(0.5)}>
-            <CallToActionButton />
+          <MotionDiv {...fadeUp(0.5)} className="flex flex-wrap items-center gap-3">
+            <CallToActionButton locale={locale} />
+            <CVDownloadLink locale={locale} />
           </MotionDiv>
         </div>
 

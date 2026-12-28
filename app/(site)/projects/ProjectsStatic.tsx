@@ -1,12 +1,13 @@
 import Image, { StaticImageData } from "next/image"
 import { Card } from "@/app/components/ProjectCard/Card"
 import { Link } from "@/app/utils/Link"
-import { externalLinks, SITE_SLUGS, SITE_NAP } from "@/config/siteConfig"
+import { SITE_SLUGS, SITE_NAP } from "@/config/siteConfig"
 import { Icon } from "@/app/components/Icon"
 
 // Cover images
 import lotusbusinessPreview from "@/app/images/lotusbusiness.webp"
 import writedInPreview from "@/app/images/writedin.webp"
+import getHerePreview from "@/app/images/get-here.webp"
 import mikePreview from "@/app/images/mike.webp"
 import okazPreview from "@/app/images/okaz.webp"
 import getcommandPreview from "@/app/images/getcommand.webp"
@@ -23,6 +24,7 @@ import todolistPreview from "@/app/images/todolist.webp"
 import emilienPreview from "@/app/images/emilien.webp"
 import marketplacePreview from "@/app/images/marketplace.webp"
 import iglivePreview from "@/app/images/iglive.webp"
+import monitorPreview from "@/app/images/monitor.webp"
 
 type StaticProject = {
   id: string
@@ -37,7 +39,42 @@ type StaticProject = {
   dataText: string  // alias for carousel compatibility
 }
 
+const ENGLISH_PROJECT_TYPES: Record<string, string> = {
+  monitor: "SaaS · School management",
+  lotusbusiness: "Mobile app · Internship",
+  writedin: "Web app · AI",
+  "get-here": "Website · E-commerce",
+  mike: "Web app · AI analysis",
+  okaz: "Mobile app · Carpooling",
+  getcommand: "Developer tool",
+  lefocus: "News platform",
+  generatemycv: "Productivity · Web app",
+  educme: "Education · Web app",
+  connect: "Tool · SQL & AI",
+  shopeat: "Food · E-commerce",
+  vitiligocommunity: "Community · Web app",
+  bodybloom: "Mobile app · Fitness",
+  docfusion: "Mobile app · Documents",
+  youandme: "Mobile app · Social",
+  todolist: "Mobile app · Productivity",
+  emilien: "Mobile app · Notes",
+  marketplace: "Mobile app · E-commerce",
+  iglive: "Mobile app · Social network",
+}
+
 const RECENT_PROJECTS: StaticProject[] = [
+  {
+    id: "monitor",
+    src: monitorPreview,
+    alt: "Monitor",
+    color: "#202c42",
+    type: "SaaS · Gestion scolaire",
+    text: "Voir le projet",
+    dataText: "Voir le projet",
+    href: SITE_SLUGS.projectLinks.monitor,
+    isExternal: false,
+    ariaLabel: "Voir Monitor",
+  },
   {
     id: "lotusbusiness",
     src: lotusbusinessPreview,
@@ -51,18 +88,6 @@ const RECENT_PROJECTS: StaticProject[] = [
     ariaLabel: "Voir Lotus Business",
   },
   {
-    id: "writedin",
-    src: writedInPreview,
-    alt: "WritedIn",
-    color: "#0a4fa8",
-    type: "Web App · IA",
-    text: "Voir le projet",
-    dataText: "Voir le projet",
-    href: SITE_SLUGS.projectLinks.writedin,
-    isExternal: false,
-    ariaLabel: "Voir WritedIn",
-  },
-  {
     id: "mike",
     src: mikePreview,
     alt: "Mike",
@@ -73,6 +98,30 @@ const RECENT_PROJECTS: StaticProject[] = [
     href: SITE_SLUGS.projectLinks.mike,
     isExternal: false,
     ariaLabel: "Voir Mike",
+  },
+  {
+    id: "get-here",
+    src: getHerePreview,
+    alt: "Get-Here",
+    color: "#1a1a1a",
+    type: "Site · E-commerce",
+    text: "Voir le projet",
+    dataText: "Voir le projet",
+    href: SITE_SLUGS.projectLinks["get-here"],
+    isExternal: false,
+    ariaLabel: "Voir Get-Here",
+  },
+  {
+    id: "writedin",
+    src: writedInPreview,
+    alt: "WritedIn",
+    color: "#0a4fa8",
+    type: "Web App · IA",
+    text: "Voir le projet",
+    dataText: "Voir le projet",
+    href: SITE_SLUGS.projectLinks.writedin,
+    isExternal: false,
+    ariaLabel: "Voir WritedIn",
   },
   {
     id: "okaz",
@@ -265,7 +314,7 @@ const APP_PROJECTS: StaticProject[] = [
 // Flat list used by MoreProjectsSection carousel
 export const STATIC_PROJECTS: StaticProject[] = [...RECENT_PROJECTS, ...SITE_PROJECTS, ...APP_PROJECTS]
 
-function ProjectGrid({ projects }: { projects: StaticProject[] }) {
+function ProjectGrid({ projects, locale = "fr" }: { projects: StaticProject[]; locale?: "fr" | "en" }) {
   return (
     <div className="relative z-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
       {projects.map((project) => {
@@ -283,8 +332,8 @@ function ProjectGrid({ projects }: { projects: StaticProject[] }) {
           )
         }
         return (
-          <Link key={project.id} href={project.href} aria-label={project.ariaLabel}>
-            <Card src={project.src} alt={project.alt} color={project.color} type={project.type} reveal={false} text={project.text} />
+          <Link key={project.id} href={locale === "en" ? `/en${project.href}` : project.href} aria-label={locale === "en" ? `View ${project.alt}` : project.ariaLabel}>
+            <Card src={project.src} alt={project.alt} color={project.color} type={locale === "en" ? ENGLISH_PROJECT_TYPES[project.id] ?? project.type : project.type} reveal={false} text={locale === "en" ? "View project" : project.text} />
           </Link>
         )
       })}
@@ -301,32 +350,32 @@ function SectionTitle({ label, title }: { label: string; title: string }) {
   )
 }
 
-export const ProjectsStatic: React.FC = () => {
+export const ProjectsStatic: React.FC<{ locale?: "fr" | "en" }> = ({ locale = "fr" }) => {
   return (
     <div className="border-t border-slate-200">
       <div className="inside-container-small flex flex-col gap-20">
 
         {/* Récents */}
         <section>
-          <SectionTitle label="/ récents" title="Projets récents" />
-          <ProjectGrid projects={RECENT_PROJECTS} />
+          <SectionTitle label={locale === "en" ? "/ recent" : "/ récents"} title={locale === "en" ? "Recent projects" : "Projets récents"} />
+          <ProjectGrid projects={RECENT_PROJECTS} locale={locale} />
         </section>
 
         {/* Sites */}
         <section>
-          <SectionTitle label="/ sites" title="Sites & Web Apps" />
-          <ProjectGrid projects={SITE_PROJECTS} />
+          <SectionTitle label={locale === "en" ? "/ websites" : "/ sites"} title={locale === "en" ? "Websites & web apps" : "Sites & Web Apps"} />
+          <ProjectGrid projects={SITE_PROJECTS} locale={locale} />
         </section>
 
         {/* Apps */}
         <section>
-          <SectionTitle label="/ apps" title="Applications mobiles" />
-          <ProjectGrid projects={APP_PROJECTS} />
+          <SectionTitle label={locale === "en" ? "/ apps" : "/ apps"} title={locale === "en" ? "Mobile applications" : "Applications mobiles"} />
+          <ProjectGrid projects={APP_PROJECTS} locale={locale} />
         </section>
 
         {/* GitHub CTA */}
         <div className="flex flex-col items-center gap-4 border-t border-slate-200 pt-12 pb-4 text-center">
-          <p className="text-sm text-slate-500">Et beaucoup d&apos;autres projets disponibles sur GitHub</p>
+          <p className="text-sm text-slate-500">{locale === "en" ? "More projects are available on GitHub" : "Et beaucoup d’autres projets disponibles sur GitHub"}</p>
           <a
             href={SITE_NAP.profiles.github}
             target="_blank"
@@ -334,7 +383,7 @@ export const ProjectsStatic: React.FC = () => {
             className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition-all hover:shadow-md"
           >
             <Icon name="github" height={16} width={16} />
-            Voir tous les projets sur GitHub
+            {locale === "en" ? "See all projects on GitHub" : "Voir tous les projets sur GitHub"}
           </a>
         </div>
 

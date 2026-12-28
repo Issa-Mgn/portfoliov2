@@ -1,20 +1,19 @@
 "use client"
 import { AnimatedCard, HeroOffset } from "./ProjectCard/AnimatedCard"
 import lotusbusinessPreview from "@/app/images/lotusbusiness.webp"
-import writedInPreview from "@/app/images/writedin.webp"
+import getHerePreview from "@/app/images/get-here.webp"
 import mikePreview from "@/app/images/mike.webp"
-import okazPreview from "@/app/images/okaz.webp"
+import monitorPreview from "@/app/images/monitor.webp"
 import clsx from "clsx"
 import { useOffset } from "../hooks/useOffset"
 import { useIsMobile } from "../hooks/useMediaQuery"
 import { useRef, useEffect } from "react"
 import { useScroll, useSpring } from "motion/react"
 import { useUI } from "@react-zero-ui/core"
-import { externalLinks, SITE_SLUGS } from "@/config/siteConfig"
 
-const ids = ["lotusbusiness", "writedin", "mike", "okaz"]
+const ids = ["monitor", "lotusbusiness", "get-here", "mike"]
 
-export function ProjectsGrid({ className }: { className?: string }) {
+export function ProjectsGrid({ className, locale = "fr" }: { className?: string; locale?: "fr" | "en" }) {
   const ref = useRef<HTMLDivElement>(null)
   const rawOffsets = useOffset(ids)
   const isMobile = useIsMobile()
@@ -31,10 +30,10 @@ export function ProjectsGrid({ className }: { className?: string }) {
   const progress = useSpring(scrollYProgress, { stiffness, damping })
 
   const OFFSET_TUNING: Record<string, Partial<HeroOffset>> = {
+    monitor:       { rot: -3, s: responsiveScale, dx: isMobile ? -225 : -45, dy: isMobile ? -130 : -20 },
     lotusbusiness: { rot: 5,  s: responsiveScale, dx: isMobile ? -225 : -45, dy: isMobile ? -130 : -25 },
-    writedin:      { rot: 9,  s: responsiveScale, dx: isMobile ? -220 : -30, dy: isMobile ? -120 : -40 },
+    "get-here":    { rot: 9,  s: responsiveScale, dx: isMobile ? -220 : -30, dy: isMobile ? -120 : -40 },
     mike:          { rot: -5, s: responsiveScale, dx: isMobile ? -230 : -60, dy: isMobile ? -130 : -40 },
-    okaz:          { rot: 12, s: responsiveScale, dx: isMobile ? -230 : -50, dy: isMobile ? -110 : -10 },
   }
 
   const offsets = Object.fromEntries(
@@ -69,26 +68,40 @@ export function ProjectsGrid({ className }: { className?: string }) {
     <section id="projects-grid" className={clsx("relative scroll-mt-36", className)} ref={ref}>
       <div className="relative z-4 grid grid-cols-1 grid-rows-1 gap-4 md:grid-cols-2 md:grid-rows-2">
         <AnimatedCard
+          key="monitor"
+          src={monitorPreview}
+          alt="Monitor — plateforme de gestion scolaire"
+          offset={offsets["monitor"]}
+          gridId="monitor"
+          href={locale === "en" ? "/en/projects/monitor" : undefined}
+          color="#202c42"
+          type={locale === "en" ? "SaaS · School management" : "SaaS · Gestion scolaire"}
+          progress={progress}
+          dataText={locale === "en" ? "View project" : "Voir le projet"}
+        />
+        <AnimatedCard
           key="lotusbusiness"
           src={lotusbusinessPreview}
           alt="Lotus Business Preview"
           offset={offsets["lotusbusiness"]}
           gridId="lotusbusiness"
+          href={locale === "en" ? "/en/projects/lotusbusiness" : undefined}
           color="#024EFC"
-          type="Mobile App · Gestion commerciale"
+          type={locale === "en" ? "Mobile app · Business management" : "App mobile · Gestion commerciale"}
           progress={progress}
-          dataText="Voir le projet"
+          dataText={locale === "en" ? "View project" : "Voir le projet"}
         />
         <AnimatedCard
-          key="writedin"
-          src={writedInPreview}
-          alt="WritedIn Preview"
-          offset={offsets["writedin"]}
-          gridId="writedin"
-          color="#0a4fa8"
-          type="Web App · IA & Écriture"
+          key="get-here"
+          src={getHerePreview}
+          alt="Get-Here — site e-commerce"
+          offset={offsets["get-here"]}
+          gridId="get-here"
+          href={locale === "en" ? "/en/projects/get-here" : undefined}
+          color="#1a1a1a"
+          type={locale === "en" ? "Website · E-commerce" : "Site · E-commerce"}
           progress={progress}
-          dataText="Voir le projet"
+          dataText={locale === "en" ? "View project" : "Voir le projet"}
         />
         <AnimatedCard
           key="mike"
@@ -96,21 +109,11 @@ export function ProjectsGrid({ className }: { className?: string }) {
           alt="Mike Preview"
           offset={offsets["mike"]}
           gridId="mike"
+          href={locale === "en" ? "/en/projects/mike" : undefined}
           color="#4a1a8c"
-          type="Web App · Analyse IA"
+          type={locale === "en" ? "Web app · AI analysis" : "Web app · Analyse IA"}
           progress={progress}
-          dataText="Voir le projet"
-        />
-        <AnimatedCard
-          key="okaz"
-          src={okazPreview}
-          alt="Okaz Preview"
-          offset={offsets["okaz"]}
-          gridId="okaz"
-          color="#1a7a4a"
-          type="Mobile App · Covoiturage"
-          progress={progress}
-          dataText="Voir le projet"
+          dataText={locale === "en" ? "View project" : "Voir le projet"}
         />
       </div>
     </section>

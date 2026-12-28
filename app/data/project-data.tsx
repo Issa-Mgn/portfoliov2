@@ -1,9 +1,5 @@
 import { StaticImageData } from "next/image"
 import { Phase } from "../components/ProjectSection/ApproachSection"
-import { AnalyticCardProps } from "../components/ProjectSection/ResultsSection"
-import { TrafficBarChart } from "../components/ProjectSection/TrafficBarChart"
-import { RadialProgressRing } from "../components/ProjectSection/RadialProgressRing"
-import { LineChart } from "../components/ProjectSection/LineChart"
 import { REVIEW_MAP, type ReviewProps } from "./review-data"
 import { ApproachTabsImage } from "../components/ProjectSection/ApproachTabsImage"
 
@@ -25,6 +21,8 @@ import todolistCover from "@/app/images/todolist.webp"
 import emilienCover from "@/app/images/emilien.webp"
 import marketplaceCover from "@/app/images/marketplace.webp"
 import igliveCover from "@/app/images/iglive.webp"
+import monitorCover from "@/app/images/monitor.webp"
+import getHereCover from "@/app/images/get-here.webp"
 
 export interface ProjectHeroProps {
   title: string | React.ReactNode
@@ -33,11 +31,13 @@ export interface ProjectHeroProps {
   description: string | React.ReactNode
   categories: string[]
   link: string
+  actions?: { label: string; href: string }[]
 }
 
 export type ProjectData = {
   hero: ProjectHeroProps
-  beforeAfter: {
+  preview?: StaticImageData | string
+  beforeAfter?: {
     heroBefore: StaticImageData | string
     heroBeforeMobile: StaticImageData | string
     iframe?: string
@@ -46,7 +46,6 @@ export type ProjectData = {
     beforeMobileAltText: string
     afterAltText: string
   }
-  results: AnalyticCardProps[]
   phases: Phase[]
   review: ReviewProps
   slug: string
@@ -54,14 +53,6 @@ export type ProjectData = {
 
 // ─── HELPERS ──────────────────────────────────────────────────────────────────
 const defaultReview = REVIEW_MAP["bespoke"]
-
-function makeResults(a: string, b: string, c: string, pa: number, pb: number, pc: number): AnalyticCardProps[] {
-  return [
-    { title: a, description: "", percentageIncrease: pa, chart: <TrafficBarChart startValue={0} endValue={pa} />, dataSource: "" },
-    { title: b, description: "", percentageIncrease: pb, chart: <RadialProgressRing percentage={pb} />, dataSource: "" },
-    { title: c, description: "", percentageIncrease: pc, chart: <LineChart />, dataSource: "" },
-  ]
-}
 
 function makePhases(slug: string, p1: [string,string,string], p2: [string,string,string], p3: [string,string,string]): Phase[] {
   return [
@@ -90,7 +81,6 @@ export const lotusbusiness: ProjectData = {
     beforeMobileAltText: "Lotus Business - Avant mobile",
     afterAltText: "Lotus Business - Après",
   },
-  results: makeResults("Offline-First", "Mobile Money", "Freemium", 100, 90, 80),
   phases: makePhases("lotusbusiness",
     ["Architecture offline", "SQLite + Sync différée", "L'app fonctionne entièrement hors ligne. La synchronisation avec Supabase se déclenche automatiquement au retour de la connexion."],
     ["Licences & Freemium", "Clé d'activation unique", "Système freemium avec clés générées côté backend. Les fonctionnalités premium se déverrouillent après paiement mobile money."],
@@ -118,7 +108,6 @@ export const writedin: ProjectData = {
     beforeMobileAltText: "WritedIn - Avant mobile",
     afterAltText: "WritedIn - Après",
   },
-  results: makeResults("Génération IA", "Multi-réseau", "Gain de temps", 95, 90, 85),
   phases: makePhases("writedin",
     ["Interface de création", "UX simple et directe", "Formulaire guidé : l'utilisateur décrit son idée, choisit son réseau et obtient un post prêt à publier."],
     ["Intégration IA", "Prompts optimisés", "Prompts engineering par réseau pour un contenu adapté au ton et aux codes de chaque plateforme."],
@@ -146,7 +135,6 @@ export const mike: ProjectData = {
     beforeMobileAltText: "Mike - Avant mobile",
     afterAltText: "Mike - Après",
   },
-  results: makeResults("Analyse IA", "Précision", "UX", 100, 88, 92),
   phases: makePhases("mike",
     ["Parsing WhatsApp", "Extraction des données", "Import du fichier .txt WhatsApp. Parser custom qui extrait les messages, auteurs et fréquences d'écriture."],
     ["Génération IA", "Groq + Mistral", "Les données sont envoyées à l'API Groq/Mistral avec des prompts ciblés pour générer des portraits humoristiques en français."],
@@ -174,7 +162,6 @@ export const okaz: ProjectData = {
     beforeMobileAltText: "Okaz - Avant mobile",
     afterAltText: "Okaz - Après",
   },
-  results: makeResults("Géolocalisation", "UX Mobile", "Mise en relation", 100, 92, 88),
   phases: makePhases("okaz",
     ["Cartographie Mapbox", "Géolocalisation temps réel", "Intégration Mapbox pour afficher la carte, géolocaliser l'utilisateur et tracer les trajets en temps réel."],
     ["Mise en relation", "Conducteur / Passager", "Système de matching permettant aux conducteurs de proposer des trajets et aux passagers de les rejoindre."],
@@ -202,7 +189,6 @@ export const getcommand: ProjectData = {
     beforeMobileAltText: "GetCommand - Avant mobile",
     afterAltText: "GetCommand - Après",
   },
-  results: makeResults("Productivité", "Scripts", "Automatisation", 90, 85, 88),
   phases: makePhases("getcommand",
     ["Interface CLI", "Commandes en ligne", "Interface en ligne de commande simple pour exécuter des scripts et automatiser des tâches répétitives."],
     ["Scripts Python/JS", "Automatisation", "Ensemble de scripts Python et JavaScript pour rationaliser les flux de développement."],
@@ -230,7 +216,6 @@ export const lefocus: ProjectData = {
     beforeMobileAltText: "Le Focus - Avant mobile",
     afterAltText: "Le Focus - Après",
   },
-  results: makeResults("Performance", "SEO", "Articles", 95, 90, 100),
   phases: makePhases("lefocus",
     ["Frontend React/Vite", "Interface de lecture rapide", "React + Vite pour un build ultra-rapide. Catégories d'articles, moteur de recherche et navigation fluide."],
     ["Backend Express", "API REST + Supabase", "Node.js/Express avec Supabase PostgreSQL. API RESTful pour la gestion des articles et catégories."],
@@ -258,7 +243,6 @@ export const generatemycv: ProjectData = {
     beforeMobileAltText: "GenerateMyCV - Avant mobile",
     afterAltText: "GenerateMyCV - Après",
   },
-  results: makeResults("Export PDF", "UX", "Performance", 100, 92, 88),
   phases: makePhases("generatemycv",
     ["Formulaire de CV", "Sections guidées", "Interface guidant l'utilisateur section par section : infos personnelles, expériences, compétences, formations."],
     ["Génération PDF", "Export direct", "Génération automatique d'un CV propre et professionnel au format PDF, prêt à envoyer."],
@@ -286,7 +270,6 @@ export const educme: ProjectData = {
     beforeMobileAltText: "EducMe - Avant mobile",
     afterAltText: "EducMe - Après",
   },
-  results: makeResults("Ressources", "UX", "Accessibilité", 100, 88, 95),
   phases: makePhases("educme",
     ["Catalogue d'épreuves", "Recherche & Filtres", "Interface de recherche par matière, niveau et année pour trouver rapidement les épreuves pertinentes."],
     ["Téléchargement", "PDF direct", "Accès et téléchargement direct des épreuves en PDF sans inscription requise."],
@@ -314,7 +297,6 @@ export const connect: ProjectData = {
     beforeMobileAltText: "Connect - Avant mobile",
     afterAltText: "Connect - Après",
   },
-  results: makeResults("Génération SQL", "Précision IA", "Accessibilité", 95, 90, 100),
   phases: makePhases("connect",
     ["Langage naturel", "Saisie intuitive", "L'utilisateur décrit en français ce qu'il veut faire. L'IA traduit automatiquement en requête SQL."],
     ["IA Groq/Mistral", "Génération précise", "API Groq/Mistral pour générer des requêtes SQL précises et optimisées à partir de descriptions textuelles."],
@@ -342,7 +324,6 @@ export const shopeat: ProjectData = {
     beforeMobileAltText: "Shop-eat - Avant mobile",
     afterAltText: "Shop-eat - Après",
   },
-  results: makeResults("Performance", "UX", "Accessibilité", 90, 88, 92),
   phases: makePhases("shop-eat",
     ["Menu & Catalogue", "Navigation produits", "Interface de navigation dans le menu avec catégories, photos des plats et prix affichés clairement."],
     ["Panier & Commande", "Processus d'achat", "Sélection des plats, ajout au panier et processus de commande simple en quelques clics."],
@@ -370,7 +351,6 @@ export const vitiligocommunity: ProjectData = {
     beforeMobileAltText: "VitiligoCommunity - Avant mobile",
     afterAltText: "VitiligoCommunity - Après",
   },
-  results: makeResults("Communauté", "Engagement", "Accessibilité", 95, 88, 100),
   phases: makePhases("vitiligocommunity",
     ["Espace d'échange", "Forum & Posts", "Espace où les membres peuvent partager leurs expériences, poser des questions et s'entraider."],
     ["Profils membres", "Identité communautaire", "Profils personnalisés permettant aux membres de se présenter et de s'identifier au sein de la communauté."],
@@ -398,7 +378,6 @@ export const bodybloom: ProjectData = {
     beforeMobileAltText: "BodyBloom - Avant mobile",
     afterAltText: "BodyBloom - Après",
   },
-  results: makeResults("Suivi fitness", "UX Mobile", "Engagement", 92, 90, 85),
   phases: makePhases("bodybloom",
     ["Suivi objectifs", "Goals & Progress", "Définition et suivi d'objectifs sportifs personnalisés avec visualisation de la progression."],
     ["Entraînements", "Programmes & Séances", "Bibliothèque d'entraînements et programmes personnalisés selon le niveau et les objectifs."],
@@ -426,7 +405,6 @@ export const docfusion: ProjectData = {
     beforeMobileAltText: "DocFusion - Avant mobile",
     afterAltText: "DocFusion - Après",
   },
-  results: makeResults("Fusion PDF", "Formats supportés", "UX Mobile", 100, 90, 88),
   phases: makePhases("docfusion",
     ["Import documents", "Sélection fichiers", "Sélection de plusieurs documents PDF ou autres formats depuis le stockage du téléphone."],
     ["Fusion", "Traitement local", "Fusion des documents sélectionnés en un seul fichier, traitement optimisé directement sur le mobile."],
@@ -454,7 +432,6 @@ export const youandme: ProjectData = {
     beforeMobileAltText: "YouAndMe - Avant mobile",
     afterAltText: "YouAndMe - Après",
   },
-  results: makeResults("Auth Firebase", "Supabase Realtime", "Performance", 100, 95, 90),
   phases: makePhases("youandme",
     ["Auth & Onboarding", "Firebase + Google Sign-In", "Authentification Firebase avec migration vers @react-native-google-signin pour OAuth 2.1."],
     ["Backend Supabase", "PostgreSQL + Realtime", "Backend Node.js/Supabase avec subscriptions temps réel et Row Level Security."],
@@ -482,7 +459,6 @@ export const todolist: ProjectData = {
     beforeMobileAltText: "ToDoList - Avant mobile",
     afterAltText: "ToDoList - Après",
   },
-  results: makeResults("Productivité", "UX Mobile", "Simplicité", 90, 95, 100),
   phases: makePhases("todolist",
     ["Création de tâches", "Ajout rapide", "Interface d'ajout de tâches rapide avec titre, description, priorité et date d'échéance."],
     ["Organisation", "Catégories & Priorités", "Organisation par catégories et niveaux de priorité pour une gestion efficace du quotidien."],
@@ -510,7 +486,6 @@ export const emilien: ProjectData = {
     beforeMobileAltText: "Emilien - Avant mobile",
     afterAltText: "Emilien - Après",
   },
-  results: makeResults("Rapidité", "UX Mobile", "Simplicité", 95, 92, 100),
   phases: makePhases("emilien",
     ["Rédaction rapide", "Éditeur mobile", "Éditeur de notes optimisé pour mobile avec formatage simple et saisie rapide."],
     ["Organisation", "Dossiers & Tags", "Organisation des notes par dossiers et tags pour les retrouver facilement."],
@@ -538,7 +513,6 @@ export const marketplace: ProjectData = {
     beforeMobileAltText: "Marketplace - Avant mobile",
     afterAltText: "Marketplace - Après",
   },
-  results: makeResults("Catalogue", "Conversion", "UX Mobile", 100, 88, 92),
   phases: makePhases("marketplace",
     ["Catalogue produits", "Navigation & Filtres", "Navigation fluide dans le catalogue avec filtres par catégorie, prix et disponibilité."],
     ["Panier & Checkout", "Processus d'achat", "Gestion du panier et processus de commande simplifié en quelques étapes."],
@@ -566,7 +540,6 @@ export const iglive: ProjectData = {
     beforeMobileAltText: "IG-Live - Avant mobile",
     afterAltText: "IG-Live - Après",
   },
-  results: makeResults("Communauté ENEAM", "Temps réel", "UX Mobile", 100, 92, 90),
   phases: makePhases("iglive",
     ["Feed universitaire", "Posts & Partage", "Feed de publications dédié aux étudiants de l'ENEAM pour partager actualités, cours et événements."],
     ["Backend Supabase", "Realtime + Auth", "Backend Express/Supabase avec authentification et subscriptions temps réel pour le feed."],
@@ -575,7 +548,83 @@ export const iglive: ProjectData = {
   review: defaultReview,
 }
 
+// ─── MONITOR ──────────────────────────────────────────────────────────────────
+export const monitor: ProjectData = {
+  slug: "monitor",
+  preview: monitorCover,
+  hero: {
+    title: "Monitor — Plateforme de gestion scolaire",
+    client: "Monitor · Cofondateur & CTO",
+    year: "2026 — En cours",
+    description: "SaaS de gestion scolaire conçu pour les écoles au Bénin. Monitor relie les enseignants, l’administration et les parents au sein d’une même plateforme, disponible sur desktop et mobile.",
+    categories: ["Node.js", "Express", "Socket.io", "PostgreSQL", "Supabase", "Prisma", "React Native", "Expo", "Turborepo"],
+    link: "https://www.monitor.sarl",
+    actions: [
+      { label: "Télécharger pour desktop", href: "https://www.monitor.sarl/telechargements" },
+      { label: "Monitor Plus · Google Play", href: "https://play.google.com/store/apps/details?id=com.litxx.monitorplus&pli=1" },
+      { label: "Monitor Akowe · Google Play", href: "https://play.google.com/store/apps/details?id=com.monitor.akowe" },
+    ],
+  },
+  phases: [
+    {
+      id: 1,
+      title: "Les informations circulent mal",
+      subtitle: "Le problème",
+      description: "Les informations sur un élève passent par les enseignants, l’administration et les parents. Quand chacun travaille de son côté, elles circulent mal et sont difficiles à suivre.",
+      details: [],
+      icon: "/assets/design-black.webp",
+      feature: <ApproachTabsImage src={monitorCover.src} alt="Monitor — espace école" />,
+    },
+    {
+      id: 2,
+      title: "Une plateforme pour toute l’école",
+      subtitle: "La solution · Desktop · Mobile",
+      description: "Monitor réunit les enseignants, l’administration et les parents dans un seul outil. La plateforme est disponible en application desktop téléchargeable et en applications mobiles sur le Play Store.",
+      details: [],
+      icon: "/assets/tool-black.webp",
+      feature: <ApproachTabsImage src={monitorCover.src} alt="Monitor — application desktop et mobile" />,
+    },
+    {
+      id: 3,
+      title: "Backend & architecture produit",
+      subtitle: "Mon rôle · Cofondateur et CTO",
+      description: "Je prends en charge le backend avec Node.js, Express, Socket.io, PostgreSQL via Supabase et Prisma, ainsi que l’architecture monorepo Turborepo pour les applications web, desktop et mobile. J’ai également contribué aux documents juridiques du produit.",
+      details: [],
+      icon: "/assets/notepad-black.webp",
+      feature: <ApproachTabsImage src={monitorCover.src} alt="Monitor — architecture technique" />,
+    },
+  ],
+  review: defaultReview,
+}
+
+// ─── GET-HERE ────────────────────────────────────────────────────────────────
+export const getHere: ProjectData = {
+  slug: "get-here",
+  preview: getHereCover,
+  hero: {
+    title: "Get-Here — Site e-commerce",
+    client: "Projet client",
+    year: "2026",
+    description: "Site e-commerce conçu pour un client, où l’on peut découvrir et acheter des articles de toute sorte.",
+    categories: ["E-commerce", "Web App"],
+    link: "https://get-here.netlify.app",
+  },
+  phases: [
+    { id: 1, title: "Catalogue multi-catégories", subtitle: "Des articles de toute sorte", description: "Le site rassemble des articles de différentes catégories pour permettre aux visiteurs de découvrir l’offre du client.", details: [], icon: "/assets/design-black.webp", feature: <ApproachTabsImage src={getHereCover.src} alt="Get-Here — catalogue e-commerce" /> },
+    { id: 2, title: "Parcours de découverte", subtitle: "Explorer les articles", description: "Une expérience de navigation permet aux visiteurs de parcourir le catalogue et de consulter les articles proposés.", details: [], icon: "/assets/tool-black.webp", feature: <ApproachTabsImage src={getHereCover.src} alt="Get-Here — découverte des articles" /> },
+    { id: 3, title: "Projet client", subtitle: "Site e-commerce en ligne", description: "Get-Here est accessible en ligne à l’adresse get-here.netlify.app.", details: [], icon: "/assets/notepad-black.webp", feature: <ApproachTabsImage src={getHereCover.src} alt="Get-Here — site e-commerce" /> },
+  ],
+  review: defaultReview,
+}
+
 // ─── LEGACY EXPORTS ───────────────────────────────────────────────────────────
 export const bespoke = lotusbusiness
 export const automedicsKirkland = writedin
 export const iao = mike
+
+export const ALL_PROJECT_DATA: Record<string, ProjectData> = {
+  monitor, lotusbusiness, writedin, mike, okaz, getcommand, lefocus, generatemycv, educme, connect, shopeat,
+  "get-here": getHere,
+  vitiligocommunity, bodybloom, docfusion, youandme, todolist, emilien, marketplace, iglive,
+  bespoke, automedics: automedicsKirkland, "iron-and-oak": iao,
+}

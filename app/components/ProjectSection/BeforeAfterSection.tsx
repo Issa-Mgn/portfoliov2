@@ -21,6 +21,7 @@ interface BeforeAfterSectionProps {
   iframe?: string
   heroAfter?: ImgSrc
   afterAltText: string
+  locale?: "fr" | "en"
 }
 
 export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = ({
@@ -31,14 +32,18 @@ export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = ({
   beforeAltText,
   beforeMobileAltText,
   afterAltText,
+  locale = "fr",
 }) => {
+  const copy = locale === "en"
+    ? { title: "Before & after.", highlight: "See the evolution.", description: "Drag the slider to compare the original interface with the finished direction." }
+    : { title: "Avant & après.", highlight: "Voir l’évolution.", description: "Faites glisser le curseur pour comparer l’interface initiale et la direction finale." }
   return (
     <section className="relative border-y border-gray-200">
       <div className="inside-container-large flex flex-col gap-12 pt-12 lg:pt-16">
         <HeaderText
-          title="Before and after."
-          titleHighlight="See the difference."
-          description="Use the slider to see the difference between the before and after."
+          title={copy.title}
+          titleHighlight={copy.highlight}
+          description={copy.description}
         />
         <BeforeAfterSlider
           initialPosition={70}
@@ -58,7 +63,7 @@ export const BeforeAfterSection: React.FC<BeforeAfterSectionProps> = ({
           after={
             iframe ? (
               <iframe
-                title="Before After"
+                title={locale === "en" ? "Before and after comparison" : "Comparaison avant et après"}
                 src={iframe}
                 className="h-full w-full rounded-xl border-0 bg-white"
                 scrolling="no"

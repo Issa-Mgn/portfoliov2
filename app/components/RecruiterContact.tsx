@@ -8,7 +8,7 @@ import { Mail } from "@react-zero-ui/icon-sprite"
 import { BlackButtonLink } from "./ui/BlackButtonLink"
 import { WhiteButtonLink } from "./ui/WhiteButtonLink"
 
-export const RecruiterContact: React.FC = () => {
+export const RecruiterContact: React.FC<{ locale?: "fr" | "en" }> = ({ locale = "fr" }) => {
   return (
     <section id="contact" className="scroll-mt-20 border-t border-gray-200">
       <div className="inside-container-small">
@@ -25,26 +25,26 @@ export const RecruiterContact: React.FC = () => {
             </div>
             <div className="flex flex-col items-start text-sm whitespace-nowrap text-slate-700">
               <h2 className="font-medium text-slate-900">Issa MIGAN</h2>
-              <p className="text-slate-500">Développeur FullStack Web & Mobile</p>
+                <p className="text-slate-500">{locale === "en" ? "Full Stack Web & Mobile Developer" : "Développeur FullStack Web & Mobile"}</p>
             </div>
           </div>
 
           <div className="flex flex-col items-center gap-4 max-lg:items-center">
             <H3 className="text-center font-normal tracking-tight">
               <span>
-                Vous avez un projet en tête ? <br />
+                {locale === "en" ? "Have a project in mind?" : "Vous avez un projet en tête ?"} <br />
               </span>
-              <span className="text-slate-500">Parlons-en.</span>
+              <span className="text-slate-500">{locale === "en" ? "Let’s talk." : "Parlons-en."}</span>
             </H3>
             <Text className="max-w-2xl text-center text-balance">
-              Je construis des apps web et mobiles rapides, accessibles et bien architecturées. Disponible en freelance / remote depuis Cotonou, Bénin.
+              {locale === "en" ? "I build fast, accessible and well-structured web and mobile apps. Available for freelance and remote work from Cotonou, Benin." : "Je construis des apps web et mobiles rapides, accessibles et bien architecturées. Disponible en freelance / remote depuis Cotonou, Bénin."}
             </Text>
           </div>
 
           <div className="flex flex-wrap items-center gap-3 max-lg:justify-center">
             <BlackButtonLink href={`mailto:${SITE_NAP.email}`}>
               <Mail height={18} width={18} className="h-[18px] w-[18px] text-white" />
-              M&apos;écrire
+              {locale === "en" ? "Email me" : "M’écrire"}
             </BlackButtonLink>
             <WhiteButtonLink href={SITE_NAP.profiles.whatsapp}>
               <Icon name="whatsapp" height={18} width={18} className="h-[18px] w-[18px]" />

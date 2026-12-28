@@ -13,6 +13,13 @@ interface ProjectItem {
 // Project data for schema
 const projectsData: ProjectItem[] = [
   {
+    name: "Monitor",
+    url: SITE_SLUGS.projectLinks.monitor,
+    date: "2026-01-01",
+    description: "Plateforme SaaS de gestion scolaire qui relie enseignants, administration et parents au Bénin",
+    type: "WebApplication",
+  },
+  {
     name: "Lotus Business",
     url: SITE_SLUGS.projectLinks.lotusbusiness,
     date: "2024-09-01",
@@ -25,6 +32,14 @@ const projectsData: ProjectItem[] = [
     date: "2024-08-01",
     description: "Plateforme web de création de contenu social assistée par IA",
     type: "WebApplication",
+  },
+  {
+    name: "Get-Here",
+    url: SITE_SLUGS.projectLinks["get-here"],
+    date: "2026-12-01",
+    description: "Site e-commerce client proposant des articles de différentes catégories",
+    external: "https://get-here.netlify.app",
+    type: "WebSite",
   },
   {
     name: "Mike",
@@ -60,11 +75,11 @@ const SITE = DOMAIN_URL.replace(/\/$/, "")
 
 const imgSrc = (x?: { src?: string } | string) => (typeof x === "string" ? x : x?.src)
 
-export function buildProjectGraphMinimal(slug: string, pd: ProjectData, type = "CreativeWork" as const): Graph {
-  const id = `${SITE}${SITE_SLUGS.projects}/${slug}`
+export function buildProjectGraphMinimal(slug: string, pd: ProjectData, type = "CreativeWork" as const, locale: "fr" | "en" = "fr"): Graph {
+  const id = `${SITE}${locale === "en" ? "/en" : ""}${SITE_SLUGS.projects}/${slug}`
   const title = typeof pd.hero.title === "string" ? pd.hero.title : "Case Study"
   const description = typeof pd.hero.description === "string" ? pd.hero.description : undefined
-  const image = imgSrc(pd.beforeAfter?.heroAfter) || imgSrc(pd.beforeAfter?.heroBefore)
+  const image = imgSrc(pd.preview) || imgSrc(pd.beforeAfter?.heroAfter) || imgSrc(pd.beforeAfter?.heroBefore)
 
   return {
     "@context": "https://schema.org",
@@ -78,16 +93,16 @@ export function buildProjectGraphMinimal(slug: string, pd: ProjectData, type = "
         ...(image ? { image } : {}),
         ...(pd.hero.link ? { sameAs: [pd.hero.link] } : {}),
         mainEntityOfPage: id,
-        isPartOf: { "@id": `${SITE}${SITE_SLUGS.projects}#page` },
+        isPartOf: { "@id": `${SITE}${locale === "en" ? "/en" : ""}${SITE_SLUGS.projects}#page` },
         author: { "@id": `${SITE}/#issa-migan` },
         publisher: { "@id": `${SITE}#org` },
-        inLanguage: "en",
+        inLanguage: locale,
       },
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home", item: SITE },
-          { "@type": "ListItem", position: 2, name: "Projects", item: `${SITE}${SITE_SLUGS.projects}` },
+          { "@type": "ListItem", position: 1, name: locale === "en" ? "Home" : "Accueil", item: locale === "en" ? `${SITE}/en` : SITE },
+          { "@type": "ListItem", position: 2, name: locale === "en" ? "Projects" : "Projets", item: `${SITE}${locale === "en" ? "/en" : ""}${SITE_SLUGS.projects}` },
           { "@type": "ListItem", position: 3, name: title, item: id },
         ],
       },
@@ -120,7 +135,7 @@ export const projectsGraph: Graph = {
       isPartOf: { "@id": `${SITE}#website` },
       mainEntity: { "@id": `${SITE}${SITE_SLUGS.projects}#list` }, // <-- REFERENCES ABOVE
       mainEntityOfPage: `${SITE}${SITE_SLUGS.projects}`,
-      inLanguage: "en",
+        inLanguage: "fr",
     },
     {
       "@type": "BreadcrumbList",
@@ -151,7 +166,7 @@ export const homeGraph = {
           item: { "@id": p.url.startsWith("/") ? `${SITE}${p.url}` : p.url }, // reference-only
         })),
       },
-      inLanguage: "en",
+      inLanguage: "fr",
     },
     {
       "@type": "BreadcrumbList",

@@ -1,3 +1,5 @@
+"use client"
+import { usePathname } from "next/navigation"
 import Image from "next/image"
 import logo from "@/app/images/logo.webp"
 import { Link } from "../../utils/Link"
@@ -5,12 +7,13 @@ import { MobileMenuButton } from "./MobileMenuButton"
 import { MobileMenu } from "./MobileMenu"
 import { SITE_SLUGS } from "@/config/siteConfig"
 
-const navItems = [
-  { name: "Projects", href: SITE_SLUGS.projects },
-  { name: "About", href: SITE_SLUGS.about },
-]
-
 export const TopBarV2: React.FC = () => {
+  const pathname = usePathname()
+  const isEnglish = pathname === "/en" || pathname.startsWith("/en/")
+  const navItems = isEnglish
+    ? [{ name: "Projects", href: "/en/projects" }, { name: "About", href: "/en#about-issa-migan" }]
+    : [{ name: "Projets", href: SITE_SLUGS.projects }, { name: "À propos", href: SITE_SLUGS.about }]
+  const contactHref = isEnglish ? "/en#contact" : "/#contact"
   return (
     <nav className="font-switzer fixed top-1 left-1/2 z-10 flex w-fit -translate-x-1/2 justify-center text-base sm:top-2.5 md:top-5 md:text-sm">
       {/* Wrapper that grows/shrinks on mobile */}
@@ -19,7 +22,7 @@ export const TopBarV2: React.FC = () => {
           {/* Top Row (always visible) */}
           <div className="flex items-center gap-4 px-4 py-3 md:gap-8 md:py-2.5">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 font-medium text-nowrap">
+            <Link href={isEnglish ? "/en" : "/"} className="flex items-center gap-2 font-medium text-nowrap">
               <Image src={logo} alt="Issa MIGAN" height={24} width={24} className="rounded shadow-md" />
               Issa MIGAN
             </Link>
@@ -35,10 +38,10 @@ export const TopBarV2: React.FC = () => {
               ))}
               <li className="flex">
                 <Link
-                  href="/#contact"
+                  href={contactHref}
                   className="bubble-hover hidden rounded-full border border-gray-200 px-3 py-1 font-medium shadow-md duration-300 hover:translate-y-0.5 hover:border-white hover:shadow-none md:inline-block"
                 >
-                  Contact
+                  {isEnglish ? "Contact" : "Contact"}
                 </Link>
               </li>
             </ul>
@@ -48,7 +51,7 @@ export const TopBarV2: React.FC = () => {
           </div>
 
           {/* Mobile Menu (renders always but hidden via overflow on wrapper) */}
-          <MobileMenu navItems={navItems} />
+          <MobileMenu navItems={navItems} contactHref={contactHref} isEnglish={isEnglish} />
         </div>
       </div>
     </nav>

@@ -76,21 +76,21 @@ const element2: Variants = {
     },
   },
 }
-export const ServicesSectionV2: React.FC = ({ className = "" }: { className?: string }) => {
+export const ServicesSectionV2: React.FC = ({ className = "", locale = "fr" }: { className?: string; locale?: "fr" | "en" }) => {
   return (
     <section id="technologies" className={clsx("inside-container relative z-2 items-start justify-center md:flex-row md:items-center", className)}>
       {/*  LEFT COLUMN  */}
       <div className="flex h-full flex-col gap-16 max-md:w-full md:[flex:2_0_0px]">
         <AnimatedH2>
-          Stack &amp;&nbsp;
+          {locale === "en" ? "Stack &" : "Stack &"}&nbsp;
           <br />
-          <span className="text-slate-500">Services</span>
+          <span className="text-slate-500">{locale === "en" ? "Services" : "Services"}</span>
         </AnimatedH2>
 
         {/* Tech Stack */}
         <div className="w-full">
           <Text size="base" className="mb-8">
-            My tech stack
+            {locale === "en" ? "My tech stack" : "Ma stack technique"}
           </Text>
 
           <MotionUl
@@ -136,7 +136,7 @@ export const ServicesSectionV2: React.FC = ({ className = "" }: { className?: st
               <Icon name={src} width={25} height={30} className="object-contain invert" />
             </span>
             <Text as="span" size="sm">
-              {name}
+              {locale === "en" ? ({ "Développement Web FullStack": "Full Stack Web Development", "Apps Mobile React Native": "React Native Mobile Apps", "Backend Node.js / Express": "Node.js / Express Backends", "Base de données PostgreSQL": "PostgreSQL Databases", "Intégration API & IA": "API & AI Integrations", "UI/UX & Animations": "UI/UX & Animation" } as Record<string, string>)[name] : name}
             </Text>
           </MotionLi>
         ))}

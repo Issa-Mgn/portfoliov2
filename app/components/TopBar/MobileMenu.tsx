@@ -4,7 +4,7 @@ import { Link } from "../../utils/Link"
 import { useUI } from "@react-zero-ui/core"
 import { SITE_SLUGS } from "@/config/siteConfig"
 
-export const MobileMenu: React.FC<{ navItems: { name: string; href: string }[] }> = ({ navItems }) => {
+export const MobileMenu: React.FC<{ navItems: { name: string; href: string }[]; contactHref?: string; isEnglish?: boolean }> = ({ navItems, contactHref = SITE_SLUGS.contact, isEnglish = false }) => {
   const [, setMobileMenu] = useUI<"open" | "closed">("mobile-menu", "closed")
 
   return (
@@ -22,11 +22,11 @@ export const MobileMenu: React.FC<{ navItems: { name: string; href: string }[] }
       ))}
       <li className={clsx("mobile-menu-item transform pt-3 transition-all duration-300 ease-in-out")}>
         <Link
-          href={SITE_SLUGS.contact}
+          href={contactHref}
           onClick={() => setMobileMenu("closed")}
           className="bubble-hover block rounded-full border border-gray-200 bg-white px-3 py-2 text-center font-medium shadow-lg duration-300 hover:border-white"
         >
-          Contact
+          {isEnglish ? "Contact" : "Contact"}
         </Link>
       </li>
     </ul>

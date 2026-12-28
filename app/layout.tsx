@@ -14,6 +14,7 @@ import { ViewTransitions } from "./utils/ViewTransition"
 import { siteGraph } from "@/config/schemas"
 import Script from "next/script"
 import { Clarity } from "./components/ui/Clarity"
+import { LocaleDocument } from "./components/LocaleDocument"
 
 const outfit = localFont({
   src: "./fonts/Outfit-VariableFont_wght.ttf",
@@ -46,11 +47,12 @@ export const viewport: Viewport = {
 }
 const RootLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <html lang="en">
+    <html lang="fr">
       <body {...bodyAttributes} className="relative min-w-[300px] bg-white" data-mobile-menu="closed" data-scrolled="up">
         <MotionWrapper>
           {/* <DesktopCursor /> */}
           <ViewTransitions />
+          <LocaleDocument />
 
           <div className="custom:mx-auto xxs:mx-3.5 pointer-events-none absolute inset-0 z-1 max-w-6xl [background-image:url('/assets/framer-noise.png')] bg-size-[128px] bg-repeat opacity-6 md:mx-5 lg:mx-8" />
           <div className={`${outfit.variable} ${sirage.variable} font-outfit subpixel-antialiased`}>
