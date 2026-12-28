@@ -200,7 +200,7 @@ export const siteGraph = {
       "@id": `${SITE}/#issa-migan`,
       name: "Issa MIGAN",
       url: SITE,
-      jobTitle: "Développeur FullStack Web & Mobile",
+      jobTitle: "Développeur FullStack Web & Mobile, Réseaux & Cybersécurité",
       image: { "@id": `${SITE}#headshot` },
       worksFor: { "@id": `${SITE}#org` },
       sameAs: [SITE_NAP.profiles.github],

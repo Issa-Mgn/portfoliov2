@@ -25,7 +25,7 @@ export const RecruiterContact: React.FC<{ locale?: "fr" | "en" }> = ({ locale = 
             </div>
             <div className="flex flex-col items-start text-sm whitespace-nowrap text-slate-700">
               <h2 className="font-medium text-slate-900">Issa MIGAN</h2>
-                <p className="text-slate-500">{locale === "en" ? "Full Stack Web & Mobile Developer" : "Développeur FullStack Web & Mobile"}</p>
+                <p className="text-slate-500">{locale === "en" ? "Full Stack Web & Mobile · Networking · Cybersecurity" : "Développeur FullStack Web & Mobile · Réseaux · Cybersécurité"}</p>
             </div>
           </div>
 

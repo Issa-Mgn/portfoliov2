@@ -1,3 +1,4 @@
+import Image from "next/image"
 import clsx from "clsx"
 import { Icon } from "./Icon"
 import { Text } from "../ui/Elements"
@@ -5,27 +6,90 @@ import { AnimatedH2 } from "./ui/AnimatedH2"
 import type { Variants } from "motion"
 import { MotionUl, MotionLi } from "../utils/lazy-ui"
 
-const tech = [
-  { name: "React", src: "react" },
-  { name: "React Native", src: "react" },
-  { name: "TypeScript", src: "typescript" },
-  { name: "Node.js", src: "express" },
-  { name: "PostgreSQL", src: "postgresql" },
-  { name: "Next.js", src: "next" },
-  { name: "Python", src: "python" },
-  { name: "MongoDB", src: "mongodb" },
-  { name: "Figma", src: "figma" },
-  { name: "Motion", src: "motion" },
+type Skill = { name: string; icon?: string; logoSrc?: string }
+type SkillGroup = { name: string; skills: Skill[] }
+// Keep the existing project SVG sprite for bundled logos and use brand SVG assets for the added tools.
+const simpleIcon = (slug: string) => `https://cdn.simpleicons.org/${slug}`
+
+const skillGroups: SkillGroup[] = [
+  {
+    name: "Développement",
+    skills: [
+      { name: "React", icon: "react" },
+      { name: "React Native", icon: "react" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "JavaScript", logoSrc: simpleIcon("javascript") },
+      { name: "Next.js", icon: "next" },
+      { name: "Node.js", logoSrc: simpleIcon("nodedotjs") },
+      { name: "Express", icon: "express" },
+      { name: "Python", icon: "python" },
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "Expo", logoSrc: simpleIcon("expo") },
+      { name: "Flutter", logoSrc: simpleIcon("flutter") },
+      { name: "HTML", logoSrc: simpleIcon("html5") },
+      { name: "CSS", logoSrc: simpleIcon("css3") },
+      { name: "C / C++", logoSrc: simpleIcon("cplusplus") },
+      { name: "Supabase", logoSrc: simpleIcon("supabase") },
+      { name: "Prisma", logoSrc: simpleIcon("prisma") },
+      { name: "Git", logoSrc: simpleIcon("git") },
+      { name: "GitHub", logoSrc: simpleIcon("github") },
+      { name: "UML", icon: "boxes" },
+    ],
+  },
+  {
+    name: "Réseau",
+    skills: [
+      { name: "Cisco Packet Tracer", logoSrc: "https://upload.wikimedia.org/wikipedia/commons/1/19/Icons8-cisco-packet-tracer.svg" },
+      { name: "GNS3", logoSrc: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/gns3.svg" },
+      { name: "Docker", logoSrc: simpleIcon("docker") },
+      { name: "Oracle", logoSrc: simpleIcon("oracle") },
+      { name: "VirtualBox", logoSrc: simpleIcon("virtualbox") },
+      { name: "VPS", icon: "web" },
+    ],
+  },
+  {
+    name: "Cybersécurité",
+    skills: [
+      { name: "Kali Linux", logoSrc: simpleIcon("kalilinux") },
+      { name: "Nmap", logoSrc: "https://101icons.com/cdn/file-icons/nmap.svg?color=%234b7b3f" },
+      { name: "Wireshark", logoSrc: simpleIcon("wireshark") },
+      { name: "Burp Suite", logoSrc: simpleIcon("burpsuite") },
+      { name: "Wazuh", logoSrc: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/wazuh.svg" },
+      { name: "Suricata", logoSrc: "https://suricata.io/wp-content/uploads/2023/09/Logo-Suricata-vert-R.png" },
+      { name: "TryHackMe", logoSrc: simpleIcon("tryhackme") },
+      { name: "Hack The Box Academy", logoSrc: simpleIcon("hackthebox") },
+      { name: "PortSwigger", logoSrc: simpleIcon("portswigger") },
+      { name: "CyberDefenders", logoSrc: simpleIcon("cyberdefenders") },
+      { name: "Malware-Traffic-Analysis", icon: "page" },
+      { name: "OverTheWire", logoSrc: "https://api.iconify.design/simple-icons:overthewire.svg" },
+      { name: "CyLab Security Academy", logoSrc: "https://icons.duckduckgo.com/ip3/www.cylab.cmu.edu.ico" },
+    ],
+  },
 ]
 
 const services = [
-  { name: "Développement Web FullStack", src: "magic-wand" },
-  { name: "Apps Mobile React Native", src: "paint-bucket" },
-  { name: "Backend Node.js / Express", src: "web" },
-  { name: "Base de données PostgreSQL", src: "world" },
-  { name: "Intégration API & IA", src: "planet" },
-  { name: "UI/UX & Animations", src: "cube" },
+  { name: "Applications web full-stack", src: "magic-wand" },
+  { name: "Applications mobiles · React Native & Flutter", src: "paint-bucket" },
+  { name: "Backends & API · Node.js / Express", src: "web" },
+  { name: "Bases de données · PostgreSQL / Supabase", src: "world" },
+  { name: "Réseaux · configuration & simulation", src: "planet" },
+  { name: "Cybersécurité · labs réseau et web", src: "cube" },
 ]
+
+const serviceTranslations: Record<string, string> = {
+  "Applications web full-stack": "Full-stack web applications",
+  "Applications mobiles · React Native & Flutter": "Mobile apps · React Native & Flutter",
+  "Backends & API · Node.js / Express": "Backends & APIs · Node.js / Express",
+  "Bases de données · PostgreSQL / Supabase": "Databases · PostgreSQL / Supabase",
+  "Réseaux · configuration & simulation": "Networking · configuration & simulation",
+  "Cybersécurité · labs réseau et web": "Cybersecurity · network and web labs",
+}
+
+const groupTranslations: Record<string, string> = {
+  Développement: "Development",
+  Réseau: "Networking",
+  Cybersécurité: "Cybersecurity",
+}
 
 const container: Variants = {
   hidden: {},
@@ -76,7 +140,7 @@ const element2: Variants = {
     },
   },
 }
-export const ServicesSectionV2: React.FC = ({ className = "", locale = "fr" }: { className?: string; locale?: "fr" | "en" }) => {
+export const ServicesSectionV2: React.FC<{ className?: string; locale?: "fr" | "en" }> = ({ className = "", locale = "fr" }) => {
   return (
     <section id="technologies" className={clsx("inside-container relative z-2 items-start justify-center md:flex-row md:items-center", className)}>
       {/*  LEFT COLUMN  */}
@@ -89,35 +153,36 @@ export const ServicesSectionV2: React.FC = ({ className = "", locale = "fr" }: {
 
         {/* Tech Stack */}
         <div className="w-full">
-          <Text size="base" className="mb-8">
-            {locale === "en" ? "My tech stack" : "Ma stack technique"}
-          </Text>
-
           <MotionUl
-            className="grid grid-cols-5 gap-8 max-[420px]:justify-items-center md:justify-items-center"
+            className="grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-4 md:grid-cols-5"
             variants={container}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "0px", amount: 0 }}
           >
-            {tech.map(({ name, src }) => (
-              <MotionLi key={name} variants={element}>
-                <div className="group relative">
-                  <input placeholder={name} type="checkbox" className="peer hidden" id={name} />
-
-                  <label
-                    htmlFor={name}
-                    className="button-shadow flex h-13 w-13 items-center justify-center rounded-xl border border-gray-200 bg-white peer-checked:translate-y-0.5 peer-checked:shadow-none hover:translate-y-0.5"
+            {skillGroups.flatMap((group) => [
+              <MotionLi key={`group-${group.name}`} variants={element} className="col-span-full pt-5 first:pt-0">
+                <Text size="base" className="font-medium text-slate-900">{locale === "en" ? groupTranslations[group.name] : group.name}</Text>
+              </MotionLi>,
+              ...group.skills.map((skill) => (
+                <MotionLi key={`${group.name}-${skill.name}`} variants={element} className="flex min-w-0 flex-col items-center gap-2 text-center">
+                  <div
+                    className="button-shadow flex h-13 w-13 items-center justify-center rounded-xl border border-gray-200 bg-white transition hover:translate-y-0.5"
+                    title={skill.name}
+                    aria-label={skill.name}
                   >
-                    <Icon name={src} width={30} height={30} className="object-contain" />
-                  </label>
-                  {/* optional tooltip */}
-                  <span className="absolute -top-7 left-1/2 -translate-x-1/2 rounded-full bg-black px-2 py-1 text-xs text-white opacity-0 transition delay-100 duration-300 group-hover:opacity-100 peer-checked:opacity-100">
-                    {name}
-                  </span>
-                </div>
-              </MotionLi>
-            ))}
+                    {skill.logoSrc ? (
+                      <Image src={skill.logoSrc} alt={skill.name} width={36} height={36} unoptimized className="h-9 w-9 object-contain" />
+                    ) : skill.icon ? (
+                      <Icon name={skill.icon} width={30} height={30} className="object-contain" />
+                    ) : (
+                      <Icon name="web" width={30} height={30} className="object-contain" />
+                    )}
+                  </div>
+                  <span className="text-[11px] leading-tight text-slate-600">{skill.name}</span>
+                </MotionLi>
+              )),
+            ])}
           </MotionUl>
         </div>
       </div>
@@ -136,7 +201,7 @@ export const ServicesSectionV2: React.FC = ({ className = "", locale = "fr" }: {
               <Icon name={src} width={25} height={30} className="object-contain invert" />
             </span>
             <Text as="span" size="sm">
-              {locale === "en" ? ({ "Développement Web FullStack": "Full Stack Web Development", "Apps Mobile React Native": "React Native Mobile Apps", "Backend Node.js / Express": "Node.js / Express Backends", "Base de données PostgreSQL": "PostgreSQL Databases", "Intégration API & IA": "API & AI Integrations", "UI/UX & Animations": "UI/UX & Animation" } as Record<string, string>)[name] : name}
+              {locale === "en" ? serviceTranslations[name] : name}
             </Text>
           </MotionLi>
         ))}

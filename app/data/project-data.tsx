@@ -21,8 +21,6 @@ import todolistCover from "@/app/images/todolist.webp"
 import emilienCover from "@/app/images/emilien.webp"
 import marketplaceCover from "@/app/images/marketplace.webp"
 import igliveCover from "@/app/images/iglive.webp"
-import monitorCover from "@/app/images/monitor.webp"
-import getHereCover from "@/app/images/get-here.webp"
 
 export interface ProjectHeroProps {
   title: string | React.ReactNode
@@ -551,7 +549,6 @@ export const iglive: ProjectData = {
 // ─── MONITOR ──────────────────────────────────────────────────────────────────
 export const monitor: ProjectData = {
   slug: "monitor",
-  preview: monitorCover,
   hero: {
     title: "Monitor — Plateforme de gestion scolaire",
     client: "Monitor · Cofondateur & CTO",
@@ -565,6 +562,14 @@ export const monitor: ProjectData = {
       { label: "Monitor Akowe · Google Play", href: "https://play.google.com/store/apps/details?id=com.monitor.akowe" },
     ],
   },
+  beforeAfter: {
+    heroBefore: "/assets/monitor/after-before.webp",
+    heroBeforeMobile: "/assets/monitor/after-before.webp",
+    heroAfter: "/assets/monitor/after-before.webp",
+    beforeAltText: "Monitor — aperçu avant",
+    beforeMobileAltText: "Monitor — aperçu mobile avant",
+    afterAltText: "Monitor — aperçu final",
+  },
   phases: [
     {
       id: 1,
@@ -573,7 +578,7 @@ export const monitor: ProjectData = {
       description: "Les informations sur un élève passent par les enseignants, l’administration et les parents. Quand chacun travaille de son côté, elles circulent mal et sont difficiles à suivre.",
       details: [],
       icon: "/assets/design-black.webp",
-      feature: <ApproachTabsImage src={monitorCover.src} alt="Monitor — espace école" />,
+      feature: <ApproachTabsImage src="/assets/monitor/1.webp" alt="Monitor — espace école" />,
     },
     {
       id: 2,
@@ -582,7 +587,7 @@ export const monitor: ProjectData = {
       description: "Monitor réunit les enseignants, l’administration et les parents dans un seul outil. La plateforme est disponible en application desktop téléchargeable et en applications mobiles sur le Play Store.",
       details: [],
       icon: "/assets/tool-black.webp",
-      feature: <ApproachTabsImage src={monitorCover.src} alt="Monitor — application desktop et mobile" />,
+      feature: <ApproachTabsImage src="/assets/monitor/2.webp" alt="Monitor — application desktop et mobile" />,
     },
     {
       id: 3,
@@ -591,7 +596,7 @@ export const monitor: ProjectData = {
       description: "Je prends en charge le backend avec Node.js, Express, Socket.io, PostgreSQL via Supabase et Prisma, ainsi que l’architecture monorepo Turborepo pour les applications web, desktop et mobile. J’ai également contribué aux documents juridiques du produit.",
       details: [],
       icon: "/assets/notepad-black.webp",
-      feature: <ApproachTabsImage src={monitorCover.src} alt="Monitor — architecture technique" />,
+      feature: <ApproachTabsImage src="/assets/monitor/3.webp" alt="Monitor — architecture technique" />,
     },
   ],
   review: defaultReview,
@@ -600,7 +605,6 @@ export const monitor: ProjectData = {
 // ─── GET-HERE ────────────────────────────────────────────────────────────────
 export const getHere: ProjectData = {
   slug: "get-here",
-  preview: getHereCover,
   hero: {
     title: "Get-Here — Site e-commerce",
     client: "Projet client",
@@ -609,10 +613,18 @@ export const getHere: ProjectData = {
     categories: ["E-commerce", "Web App"],
     link: "https://get-here.netlify.app",
   },
+  beforeAfter: {
+    heroBefore: "/assets/get-here/after-before.webp",
+    heroBeforeMobile: "/assets/get-here/after-before.webp",
+    heroAfter: "/assets/get-here/after-before.webp",
+    beforeAltText: "Get-Here — aperçu avant",
+    beforeMobileAltText: "Get-Here — aperçu mobile avant",
+    afterAltText: "Get-Here — aperçu final",
+  },
   phases: [
-    { id: 1, title: "Catalogue multi-catégories", subtitle: "Des articles de toute sorte", description: "Le site rassemble des articles de différentes catégories pour permettre aux visiteurs de découvrir l’offre du client.", details: [], icon: "/assets/design-black.webp", feature: <ApproachTabsImage src={getHereCover.src} alt="Get-Here — catalogue e-commerce" /> },
-    { id: 2, title: "Parcours de découverte", subtitle: "Explorer les articles", description: "Une expérience de navigation permet aux visiteurs de parcourir le catalogue et de consulter les articles proposés.", details: [], icon: "/assets/tool-black.webp", feature: <ApproachTabsImage src={getHereCover.src} alt="Get-Here — découverte des articles" /> },
-    { id: 3, title: "Projet client", subtitle: "Site e-commerce en ligne", description: "Get-Here est accessible en ligne à l’adresse get-here.netlify.app.", details: [], icon: "/assets/notepad-black.webp", feature: <ApproachTabsImage src={getHereCover.src} alt="Get-Here — site e-commerce" /> },
+    { id: 1, title: "Catalogue multi-catégories", subtitle: "Des articles de toute sorte", description: "Le site rassemble des articles de différentes catégories pour permettre aux visiteurs de découvrir l’offre du client.", details: [], icon: "/assets/design-black.webp", feature: <ApproachTabsImage src="/assets/get-here/1.webp" alt="Get-Here — catalogue e-commerce" /> },
+    { id: 2, title: "Parcours de découverte", subtitle: "Explorer les articles", description: "Une expérience de navigation permet aux visiteurs de parcourir le catalogue et de consulter les articles proposés.", details: [], icon: "/assets/tool-black.webp", feature: <ApproachTabsImage src="/assets/get-here/2.webp" alt="Get-Here — découverte des articles" /> },
+    { id: 3, title: "Projet client", subtitle: "Site e-commerce en ligne", description: "Get-Here est accessible en ligne à l’adresse get-here.netlify.app.", details: [], icon: "/assets/notepad-black.webp", feature: <ApproachTabsImage src="/assets/get-here/3.webp" alt="Get-Here — site e-commerce" /> },
   ],
   review: defaultReview,
 }

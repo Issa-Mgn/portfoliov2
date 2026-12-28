@@ -1,8 +1,8 @@
 export const DOMAIN_URL = "https://issa-migan.dev"
 
 export const SITE_CONFIG = {
-  title: "Issa MIGAN - Développeur FullStack Web & Mobile",
-  description: "Portfolio d'Issa MIGAN, développeur FullStack Web & Mobile basé à Cotonou, Bénin. Spécialisé en React, React Native, Node.js, Express et PostgreSQL.",
+  title: "Issa MIGAN - Développeur FullStack, Réseaux & Cybersécurité",
+  description: "Portfolio d'Issa MIGAN, développeur FullStack Web & Mobile et étudiant en réseaux et cybersécurité à Cotonou, Bénin.",
   url: DOMAIN_URL ?? "http://localhost:3000",
   siteName: "Issa MIGAN",
   keywords: ["Issa MIGAN", "Développeur FullStack", "React", "React Native", "Node.js", "Cotonou", "Bénin", "Web Developer", "Mobile Developer"],

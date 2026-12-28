@@ -10,7 +10,7 @@ import { homeGraph } from "@/config/schemas"
 export const metadata: Metadata = {
   title: SITE_CONFIG.title,
   description:
-    "Portfolio d'Issa MIGAN, développeur FullStack Web & Mobile basé à Cotonou, Bénin. React, React Native, Node.js, Express, PostgreSQL, Supabase. Disponible en freelance.",
+    "Portfolio d'Issa MIGAN, développeur FullStack Web & Mobile, réseaux et cybersécurité à Cotonou, Bénin. React, React Native, Node.js, PostgreSQL, Cisco Packet Tracer, Nmap.",
   authors: [{ name: "Issa MIGAN" }],
   creator: "Issa MIGAN",
   alternates: {

@@ -35,7 +35,7 @@ export const HeroV2 = ({ locale = "fr" }: { locale?: "fr" | "en" }) => {
 
           <MotionP {...fadeUp(0.35)} className="max-w-xs text-sm leading-snug tracking-tight text-slate-700 md:max-w-sm md:pr-4 md:text-base">
             <strong className="font-semibold text-slate-900">{locale === "en" ? "I turn ideas into simple products built to work in production." : "Je transforme des idées en produits simples qui tiennent en prod."}</strong>{" "}
-            {locale === "en" ? "Full Stack Web & Mobile Developer, available for " : "Développeur FullStack Web & Mobile, disponible en "}
+            {locale === "en" ? "Full Stack Web & Mobile · Networking · Cybersecurity, available for " : "Développeur FullStack Web & Mobile · Réseaux · Cybersécurité, disponible en "}
             <span className="text-nowrap text-slate-900 font-medium">freelance / remote</span>
           </MotionP>
 

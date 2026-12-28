@@ -7,8 +7,8 @@ import type { Metadata } from "next"
 import { DOMAIN_URL } from "@/config/siteConfig"
 
 export const metadata: Metadata = {
-  title: "Issa MIGAN — Full Stack Web & Mobile Developer",
-  description: "Portfolio of Issa MIGAN, a Full Stack Web & Mobile Developer based in Cotonou, Benin. React, React Native, Node.js and PostgreSQL.",
+  title: "Issa MIGAN — Full Stack, Networking & Cybersecurity",
+  description: "Portfolio of Issa MIGAN, a Full Stack Web & Mobile Developer and networking and cybersecurity student in Cotonou, Benin.",
   alternates: { canonical: `${DOMAIN_URL}/en` },
 }
 
