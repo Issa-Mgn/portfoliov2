@@ -18,11 +18,12 @@ export function ProjectsGrid({ className, locale = "fr" }: { className?: string;
   const rawOffsets = useOffset(ids)
   const isMobile = useIsMobile()
   const isSmallScreen = useIsMobile(576)
-  const responsiveScale = isMobile ? 0.34 : 0.8
+  const responsiveScale = isMobile ? 0.28 : 0.8
   const [, setReveal] = useUI<"true" | "false">("reveal", "false")
 
   const { scrollYProgress } = useScroll({
-    offset: isMobile ? ["start start", "10% start"] : ["start start", "15% start"],
+    target: ref,
+    offset: isMobile ? ["start 90%", "start 25%"] : ["start 100%", "start 25%"],
   })
   const stiffness = isMobile ? 120 : 220
   const damping = isMobile ? 50 : 90
@@ -30,10 +31,10 @@ export function ProjectsGrid({ className, locale = "fr" }: { className?: string;
   const progress = useSpring(scrollYProgress, { stiffness, damping })
 
   const OFFSET_TUNING: Record<string, Partial<HeroOffset>> = {
-    monitor:       { rot: -3, s: responsiveScale, dx: isMobile ? -225 : -45, dy: isMobile ? -130 : -20 },
-    lotusbusiness: { rot: 5,  s: responsiveScale, dx: isMobile ? -225 : -45, dy: isMobile ? -130 : -25 },
-    "get-here":    { rot: 9,  s: responsiveScale, dx: isMobile ? -220 : -30, dy: isMobile ? -120 : -40 },
-    mike:          { rot: -5, s: responsiveScale, dx: isMobile ? -230 : -60, dy: isMobile ? -130 : -40 },
+    monitor:       { rot: -3, s: responsiveScale, dx: isMobile ? -245 : -45, dy: isMobile ? -130 : -20 },
+    lotusbusiness: { rot: 5,  s: responsiveScale, dx: isMobile ? -245 : -45, dy: isMobile ? -130 : -25 },
+    "get-here":    { rot: 9,  s: responsiveScale, dx: isMobile ? -240 : -30, dy: isMobile ? -120 : -40 },
+    mike:          { rot: -5, s: responsiveScale, dx: isMobile ? -250 : -60, dy: isMobile ? -130 : -40 },
   }
 
   const offsets = Object.fromEntries(

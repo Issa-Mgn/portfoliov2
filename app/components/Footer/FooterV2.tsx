@@ -22,9 +22,11 @@ export const FooterV2: React.FC = () => {
     <footer className="relative overflow-hidden bg-black">
       <div className="xs:pb-32 mx-auto flex w-full max-w-6xl flex-col gap-12 px-5.5 pt-12 pb-24 text-white sm:pb-40 md:gap-16 md:px-11 md:pt-16 lg:pb-54">
         <div className="flex flex-col gap-8 md:gap-12">
-          <H2 className="text-5xl leading-12 text-white md:text-6xl md:leading-14">
-            {isEnglish ? "Let’s build&nbsp;" : "Construisons&nbsp;"}
-            <TextSlider words={words} height={50} mobileHeight={41} />
+          <H2 className="text-4xl leading-10 text-white sm:text-5xl sm:leading-12 md:text-6xl md:leading-14">
+            {isEnglish ? "Let’s build" : "Construisons"}
+            <span className="block sm:inline-block sm:ml-2">
+              <TextSlider words={words} height={50} mobileHeight={41} />
+            </span>
             <br />
             <span className="text-gray-500">{isEnglish ? "something together." : "quelque chose ensemble."}</span>
           </H2>

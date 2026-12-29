@@ -5,7 +5,7 @@ export const TextSlider: React.FC<{ words: [string, string, string, string]; hei
 }) => {
   const styles = { "--word-height": `${height}px`, "--word-height-mobile": `${mobileHeight}px` } as React.CSSProperties
   return (
-    <span className="word-container inline-flex w-fit" style={styles}>
+    <span className="word-container relative inline-block w-[4.5em] align-baseline" style={styles}>
       {words.map((word, index) => (
         <span key={word + index} className="word" style={styles}>
           {word}

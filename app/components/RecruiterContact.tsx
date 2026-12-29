@@ -19,13 +19,13 @@ export const RecruiterContact: React.FC<{ locale?: "fr" | "en" }> = ({ locale = 
           viewport={{ once: true, amount: 0.5 }}
           className="relative z-1 mx-auto flex w-full max-w-2xl flex-col items-center gap-8 rounded-2xl border border-gray-300 bg-white p-5.5 max-lg:text-center max-sm:px-1 sm:p-8"
         >
-          <div className="flex w-fit items-center gap-3 p-2 max-lg:justify-center">
+          <div className="flex w-full items-center gap-3 p-2 max-lg:justify-center max-sm:flex-col">
             <div className="relative h-12 w-12 overflow-hidden rounded-full ring-4 ring-slate-200">
               <Image src={profilePhoto} alt="Issa MIGAN" fill sizes="80px" className="object-cover" />
             </div>
-            <div className="flex flex-col items-start text-sm whitespace-nowrap text-slate-700">
+            <div className="flex min-w-0 flex-col items-start text-sm text-slate-700 max-sm:items-center">
               <h2 className="font-medium text-slate-900">Issa MIGAN</h2>
-                <p className="text-slate-500">{locale === "en" ? "Full Stack Web & Mobile · Networking · Cybersecurity" : "Développeur FullStack Web & Mobile · Réseaux · Cybersécurité"}</p>
+                <p className="text-balance text-slate-500">{locale === "en" ? "Full Stack Web & Mobile · Networking · Cybersecurity" : "Développeur FullStack Web & Mobile · Réseaux · Cybersécurité"}</p>
             </div>
           </div>
 
