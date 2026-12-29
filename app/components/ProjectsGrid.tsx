@@ -30,10 +30,10 @@ export function ProjectsGrid({ className, locale = "fr" }: { className?: string;
   const progress = useSpring(scrollYProgress, { stiffness, damping })
 
   const OFFSET_TUNING: Record<string, Partial<HeroOffset>> = {
-    monitor:       { rot: -3, s: responsiveScale, dx: isMobile ? -225 : -45, dy: isMobile ? -130 : -20 },
-    lotusbusiness: { rot: 5,  s: responsiveScale, dx: isMobile ? -225 : -45, dy: isMobile ? -130 : -25 },
-    "get-here":    { rot: 9,  s: responsiveScale, dx: isMobile ? -220 : -30, dy: isMobile ? -120 : -40 },
-    mike:          { rot: -5, s: responsiveScale, dx: isMobile ? -230 : -60, dy: isMobile ? -130 : -40 },
+    monitor:       { rot: -3, s: responsiveScale, dx: isMobile ? -255 : -45, dy: isMobile ? -130 : -20 },
+    lotusbusiness: { rot: 5,  s: responsiveScale, dx: isMobile ? -255 : -45, dy: isMobile ? -130 : -25 },
+    "get-here":    { rot: 9,  s: responsiveScale, dx: isMobile ? -250 : -30, dy: isMobile ? -120 : -40 },
+    mike:          { rot: -5, s: responsiveScale, dx: isMobile ? -260 : -60, dy: isMobile ? -130 : -40 },
   }
 
   const offsets = Object.fromEntries(
