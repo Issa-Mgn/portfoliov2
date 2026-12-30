@@ -32,7 +32,7 @@ export function ImageReveal({ className = "", expand = false, ...img }: ImageRev
         className="absolute inset-0"
         viewport={{ once: true, margin: "0px", amount: 0 }}
       >
-        <Socials socialLinks={socialLinks} className="absolute right-4 bottom-4 z-5" iconClassName="md:opacity-95 hover:opacity-100" />
+        <Socials socialLinks={socialLinks} className="absolute bottom-4 left-1/2 z-5 -translate-x-1/2" iconClassName="md:opacity-95 hover:opacity-100" />
         <Image
           id="headshot"
           {...img}

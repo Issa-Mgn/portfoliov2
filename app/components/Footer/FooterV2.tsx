@@ -9,6 +9,7 @@ import { SITE_SLUGS } from "@/config/siteConfig"
 import { H2 } from "@/app/ui/Elements"
 import { socialLinks } from "@/app/data/social-links"
 import footerPortrait from "@/app/images/moi-footer.webp"
+import footerTerminal from "@/app/images/tulcqq.png"
 
 const words: [string, string, string, string] = ["build", "create", "code", "ship"]
 
@@ -85,6 +86,14 @@ export const FooterV2: React.FC = () => {
               >
                 {isEnglish ? "FR · Français" : "EN · English"}
               </Link>
+              <Image
+                src={footerTerminal}
+                alt={isEnglish ? "Terminal graphic with the tulcqq prompt" : "Illustration de terminal avec l’invite tulcqq"}
+                width={1580}
+                height={846}
+                sizes="(max-width: 767px) 60vw, 320px"
+                className="mx-auto mt-2 h-auto w-full max-w-80 object-contain"
+              />
             </div>
           </div>
 
