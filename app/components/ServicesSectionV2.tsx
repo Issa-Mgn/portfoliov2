@@ -42,31 +42,31 @@ const skillGroups: SkillGroup[] = [
       { name: "Expo", logoSrc: simpleIcon("expo") },
       { name: "Flutter", logoSrc: simpleIcon("flutter") },
       { name: "HTML", logoSrc: simpleIcon("html5") },
-      { name: "CSS", logoMark: "CSS3" },
+      { name: "CSS", logoSrc: simpleIcon("css") },
       { name: "C / C++", logoSrc: simpleIcon("cplusplus") },
       { name: "Supabase", logoSrc: simpleIcon("supabase") },
       { name: "Prisma", logoSrc: simpleIcon("prisma") },
       { name: "Git", logoSrc: simpleIcon("git") },
       { name: "GitHub", logoSrc: simpleIcon("github") },
-      { name: "UML", icon: "boxes" },
+      { name: "UML", logoSrc: simpleIcon("uml") },
     ],
   },
   {
     name: "Réseaux",
     skills: [
-      { name: "Cisco Packet Tracer", logoMark: "PT" },
-      { name: "GNS3", logoMark: "GNS3" },
+      { name: "Cisco Packet Tracer", logoSrc: "https://upload.wikimedia.org/wikipedia/fr/d/dc/Cisco_Packet_Tracer_Icon.png" },
+      { name: "GNS3", logoSrc: "https://cdn.jsdelivr.net/gh/GNS3/gns3-server@master/gns3server/static/web-ui/assets/icons/png/128x128.png" },
       { name: "Docker", logoSrc: simpleIcon("docker") },
-      { name: "Oracle", logoMark: "ORACLE" },
+      { name: "Oracle", logoSrc: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/oracle.svg" },
       { name: "VirtualBox", logoSrc: simpleIcon("virtualbox") },
-      { name: "VPS", icon: "web" },
+      { name: "VPS", logoSrc: "https://api.iconify.design/mdi/server.svg?color=%230f172a&width=64&height=64" },
     ],
   },
   {
     name: "Cybersécurité",
     skills: [
       { name: "Kali Linux", logoSrc: simpleIcon("kalilinux") },
-      { name: "Nmap", logoSrc: "https://101icons.com/cdn/file-icons/nmap.svg?color=%234b7b3f" },
+      { name: "Nmap", logoSrc: "https://cdn.jsdelivr.net/gh/PapirusDevelopmentTeam/papirus-icon-theme@master/Papirus/64x64/apps/nmap.svg" },
       { name: "Wireshark", logoSrc: simpleIcon("wireshark") },
       { name: "Burp Suite", logoSrc: simpleIcon("burpsuite") },
       { name: "Wazuh", logoSrc: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/wazuh.svg" },
@@ -75,9 +75,33 @@ const skillGroups: SkillGroup[] = [
       { name: "Hack The Box Academy", logoSrc: simpleIcon("hackthebox") },
       { name: "PortSwigger", logoSrc: simpleIcon("portswigger") },
       { name: "CyberDefenders", logoSrc: simpleIcon("cyberdefenders") },
-      { name: "Malware-Traffic-Analysis", icon: "page" },
-      { name: "OverTheWire", logoMark: "OTW" },
-      { name: "CyLab Security Academy", logoSrc: "https://icons.duckduckgo.com/ip3/www.cylab.cmu.edu.ico" },
+      { name: "Malware-Traffic-Analysis", logoSrc: "https://www.malware-traffic-analysis.net/site-logo.jpg" },
+      { name: "OverTheWire", logoSrc: "https://overthewire.org/img/domokitten.png" },
+      { name: "CyLab Security Academy", logoSrc: "https://cylabacademy.org/img/logos/cylab_shield.svg" },
+    ],
+  },
+  {
+    name: "Tools",
+    skills: [
+      { name: "VS Code", logoSrc: "https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/vscode.svg" },
+      { name: "Antigravity", logoSrc: "https://antigravity.google/assets/image/antigravity-logo.png" },
+      { name: "Kiro", logoSrc: "https://kiro.dev/icon.svg" },
+      { name: "Devin", logoSrc: "https://devin.ai/favicon.svg" },
+      { name: "Claude", logoSrc: simpleIcon("claude") },
+      { name: "Gemini", logoSrc: simpleIcon("googlegemini") },
+      { name: "ChatGPT", logoSrc: "https://upload.wikimedia.org/wikipedia/commons/0/04/ChatGPT_logo.svg" },
+      { name: "Grok", logoSrc: "https://grok.com/images/favicon.svg" },
+      { name: "Mistral", logoSrc: simpleIcon("mistralai") },
+      { name: "Qwen", logoSrc: simpleIcon("qwen") },
+      { name: "DeepSeek", logoSrc: simpleIcon("deepseek") },
+      { name: "Hacker AI", logoSrc: "https://hackerai.sh/assets/logo-icon-BapBCS3o.png" },
+      { name: "PentestGPT", logoSrc: "/logos/pentestgpt.svg" },
+      { name: "WormGPT", logoSrc: "https://wormgpt.co/hero-logo.png" },
+      { name: "DarkGPT", logoSrc: "https://dark-gpt.ai/dark-gpt/images/app-icon.webp" },
+      { name: "Dolphin LLM", logoSrc: "https://dphn.ai/favicon/favicon.svg" },
+      { name: "Ollama", logoSrc: simpleIcon("ollama") },
+      { name: "PentAGI", logoSrc: "https://cdn.jsdelivr.net/gh/vxcontrol/pentagi@master/frontend/public/favicon/web-app-manifest-192x192.png" },
+      { name: "OpenManus", logoSrc: "https://cdn.jsdelivr.net/gh/FoundationAgents/OpenManus@main/assets/logo.jpg" },
     ],
   },
 ]
@@ -104,6 +128,7 @@ const groupTranslations: Record<string, string> = {
   Développement: "Development",
   Réseaux: "Networking",
   Cybersécurité: "Cybersecurity",
+  Tools: "Tools",
 }
 
 const container: Variants = {
@@ -210,7 +235,7 @@ export const ServicesSectionV2: React.FC<{ className?: string; locale?: "fr" | "
       </div>
 
       <div className="flex w-full flex-col gap-8 md:hidden">
-        <div role="tablist" aria-label={locale === "en" ? "Technology categories" : "Catégories de technologies"} className="grid grid-cols-3 gap-2">
+          <div role="tablist" aria-label={locale === "en" ? "Technology categories" : "Catégories de technologies"} className="grid grid-cols-4 gap-1.5 sm:gap-2">
           {skillGroups.map((group, index) => (
             <button
               key={group.name}
@@ -220,7 +245,7 @@ export const ServicesSectionV2: React.FC<{ className?: string; locale?: "fr" | "
               aria-controls="skill-panel"
               onClick={() => setActiveGroupIndex(index)}
               className={clsx(
-                "min-w-0 rounded-full px-2 py-2.5 text-[11px] leading-tight font-medium transition-colors",
+                "min-w-0 rounded-full px-1 py-2.5 text-[10px] leading-tight font-medium transition-colors sm:px-2 sm:text-[11px]",
                 activeGroupIndex === index ? "bg-black text-white" : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               )}
             >

@@ -24,7 +24,7 @@ export const FooterV2: React.FC = () => {
   const contactHref = isEnglish ? "/en#contact" : SITE_SLUGS.contact
 
   return (
-    <footer className="relative z-10 min-h-svh overflow-hidden bg-black text-white">
+    <footer className="relative z-10 min-h-svh overflow-hidden rounded-t-[5rem] bg-black text-white">
       <div className="grid min-h-svh md:grid-cols-[minmax(19rem,0.88fr)_1.12fr]">
         <div className="relative isolate min-h-[23rem] overflow-hidden sm:min-h-[30rem] md:min-h-svh">
           <Image

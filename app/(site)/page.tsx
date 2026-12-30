@@ -2,7 +2,6 @@ import { HeroV2 } from "../components/HeroV2"
 import { ProjectsSection } from "../components/ProjectsSection"
 import { AboutSectionV2 } from "../components/AboutSectionV2"
 import { ServicesSectionV2 } from "../components/ServicesSectionV2"
-import { ToolsSection } from "../components/ToolsSection"
 import { RecruiterContact } from "../components/RecruiterContact"
 import { Metadata } from "next"
 import { SITE_CONFIG, SITE_SLUGS } from "@/config/siteConfig"
@@ -34,7 +33,6 @@ const PortfolioPage: React.FC = () => {
       <ProjectsSection />
       <AboutSectionV2 />
       <ServicesSectionV2 />
-      <ToolsSection />
       <RecruiterContact />
       {/* <FAQSection /> */}
     </main>
