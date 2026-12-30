@@ -39,7 +39,8 @@ export const Socials: React.FC<{
   socialLinks: { href: string; icon: string }[]
   className?: string
   iconClassName?: string
-}> = ({ socialLinks, className, iconClassName }) => {
+  iconSize?: number
+}> = ({ socialLinks, className, iconClassName, iconSize = 15 }) => {
   return (
     <MotionDiv
       className={clsx("flex gap-2", className)}
@@ -58,7 +59,7 @@ export const Socials: React.FC<{
             aria-label={link.icon}
             title={link.icon}
           >
-            <Icon name={link.icon} height={15} width={15} className="text-black" />
+            <Icon name={link.icon} height={iconSize} width={iconSize} className="text-black" />
           </Link>
         </MotionDiv>
       ))}

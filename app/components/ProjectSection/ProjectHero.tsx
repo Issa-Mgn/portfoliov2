@@ -6,25 +6,25 @@ import { ProjectHeroProps } from "@/app/data/project-data"
 export const ProjectHero: React.FC<ProjectHeroProps & { locale?: "fr" | "en" }> = ({ title, client, year, description, categories, link, actions, locale = "fr" }) => {
   const copy = locale === "en" ? { client: "Client", year: "Year", scope: "Scope of work", live: "View live project" } : { client: "Client", year: "Année", scope: "Périmètre", live: "Voir le projet en ligne" }
   return (
-    <section className="inside-container-large relative z-2 flex max-w-2xl flex-col gap-8">
-      <H1 variant="medium" className="wrap-break-word">
+    <section className="inside-container-large relative z-2 flex w-full max-w-2xl flex-col gap-8 max-sm:items-center max-sm:text-center">
+      <H1 variant="medium" className="wrap-break-word max-sm:text-center">
         {title}
       </H1>
-      <Typography as="div" size="xs" className="flex gap-4 text-sm">
-        <div className="flex gap-2">
+      <Typography as="div" size="xs" className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm sm:justify-start">
+        <div className="flex flex-wrap justify-center gap-x-2 sm:justify-start">
           <span>{copy.client}</span>
           <span className="font-medium text-black!">{client}</span>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap justify-center gap-x-2 sm:justify-start">
           <span>{copy.year}</span>
           <span className="font-medium text-black">{year}</span>
         </div>
       </Typography>
-      <Typography as="p" size="sm" className="leading-normal! text-black!">
+      <Typography as="p" size="sm" className="leading-normal! text-black! max-sm:text-center">
         {description}
       </Typography>
       {actions && actions.length > 0 && (
-        <div className="flex flex-wrap gap-3" aria-label={locale === "en" ? "Get Monitor" : "Télécharger Monitor"}>
+        <div className="flex flex-wrap justify-center gap-3 sm:justify-start" aria-label={locale === "en" ? "Get Monitor" : "Télécharger Monitor"}>
           {actions.map((action) => (
             <Link
               key={action.href}
@@ -41,7 +41,7 @@ export const ProjectHero: React.FC<ProjectHeroProps & { locale?: "fr" | "en" }> 
       )}
       <Typography as="div" size="xs" className="flex flex-col gap-2 leading-normal! text-black!">
         <p className="font-medium">{copy.scope}</p>
-        <ul className="flex flex-wrap gap-2 text-xs font-medium text-slate-800">
+        <ul className="flex flex-wrap justify-center gap-2 text-xs font-medium text-slate-800 sm:justify-start">
           {categories.map((item) => (
             <li key={item} className="z-0 w-fit rounded-full border border-gray-200 bg-white px-4 py-1.5">
               {item}
@@ -54,7 +54,7 @@ export const ProjectHero: React.FC<ProjectHeroProps & { locale?: "fr" | "en" }> 
         title={`${copy.live} — ${client}`}
         target="_blank"
         rel="nofollow noopener"
-        className="underline-hover flex w-fit items-center gap-1 text-lg text-nowrap text-black"
+        className="underline-hover flex w-fit items-center gap-1 text-lg text-black max-sm:justify-center"
       >
         {copy.live}
         <Icon name="arrow-right" className="h-3 w-3" />

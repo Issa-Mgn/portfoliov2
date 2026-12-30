@@ -12,7 +12,7 @@ interface AnalyticCardProps {
 
 export const AnalyticCard: React.FC<AnalyticCardProps> = ({ title, description, percentageIncrease, chart, dataSource }) => {
   return (
-    <div className="relative flex h-[500px] max-w-md min-w-[300px] flex-1 flex-col justify-between rounded-xl border border-gray-200 p-6 transition-all duration-300 hover:shadow-lg">
+    <div className="relative flex h-[500px] min-w-0 flex-1 flex-col justify-between rounded-xl border border-gray-200 p-4 transition-all duration-300 hover:shadow-lg sm:p-6">
       {/* Title */}
 
       <div className="mb-8 text-center">

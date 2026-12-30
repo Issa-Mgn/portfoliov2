@@ -142,10 +142,10 @@ const element2: Variants = {
 }
 export const ServicesSectionV2: React.FC<{ className?: string; locale?: "fr" | "en" }> = ({ className = "", locale = "fr" }) => {
   return (
-    <section id="technologies" className={clsx("inside-container relative z-2 items-start justify-center md:flex-row md:items-center", className)}>
+    <section id="technologies" className={clsx("inside-container relative z-2 flex-row items-start justify-center gap-3 text-center md:items-center md:gap-16 md:text-left", className)}>
       {/*  LEFT COLUMN  */}
-      <div className="flex h-full flex-col gap-16 max-md:w-full md:[flex:2_0_0px]">
-        <AnimatedH2>
+      <div className="flex h-full min-w-0 flex-[3_2_0%] flex-col items-center gap-8 md:items-start md:gap-16 md:[flex:2_0_0px]">
+        <AnimatedH2 className="text-center md:text-left">
           {locale === "en" ? "Stack &" : "Stack &"}&nbsp;
           <br />
           <span className="text-slate-500">{locale === "en" ? "Services" : "Services"}</span>
@@ -154,7 +154,7 @@ export const ServicesSectionV2: React.FC<{ className?: string; locale?: "fr" | "
         {/* Tech Stack */}
         <div className="w-full">
           <MotionUl
-            className="grid grid-cols-3 gap-x-4 gap-y-5 sm:grid-cols-4 md:grid-cols-5"
+            className="grid grid-cols-2 gap-x-3 gap-y-5 xs:grid-cols-3 sm:grid-cols-4 md:grid-cols-5"
             variants={container}
             initial="hidden"
             whileInView="visible"
@@ -162,7 +162,7 @@ export const ServicesSectionV2: React.FC<{ className?: string; locale?: "fr" | "
           >
             {skillGroups.flatMap((group) => [
               <MotionLi key={`group-${group.name}`} variants={element} className="col-span-full pt-5 first:pt-0">
-                <Text size="base" className="font-medium text-slate-900">{locale === "en" ? groupTranslations[group.name] : group.name}</Text>
+                <Text size="base" className="font-medium text-slate-900 max-sm:text-center">{locale === "en" ? groupTranslations[group.name] : group.name}</Text>
               </MotionLi>,
               ...group.skills.map((skill) => (
                 <MotionLi key={`${group.name}-${skill.name}`} variants={element} className="flex min-w-0 flex-col items-center gap-2 text-center">
@@ -193,10 +193,10 @@ export const ServicesSectionV2: React.FC<{ className?: string; locale?: "fr" | "
         whileInView="visible"
         viewport={{ once: true, amount: 0.8 }}
         variants={container2}
-        className="grid [flex:1_0_0px] grid-cols-2 gap-8 md:grid-cols-1"
+        className="grid min-w-0 flex-[2_3_0%] grid-cols-1 gap-6 sm:grid-cols-2 md:[flex:1_0_0px] md:grid-cols-1 md:gap-8"
       >
         {services.map(({ name, src }) => (
-          <MotionLi key={name} variants={element2} className="flex items-center gap-3">
+          <MotionLi key={name} variants={element2} className="flex flex-col items-center gap-3 text-center sm:flex-row sm:text-left md:items-center">
             <span className="button-shadow flex aspect-square h-10 w-10 items-center justify-center rounded-full bg-black">
               <Icon name={src} width={25} height={30} className="object-contain invert" />
             </span>

@@ -1,16 +1,23 @@
-export const TextSlider: React.FC<{ words: [string, string, string, string]; height?: number; mobileHeight?: number }> = ({
-  words,
-  height = 40,
-  mobileHeight = 30,
-}) => {
-  const styles = { "--word-height": `${height}px`, "--word-height-mobile": `${mobileHeight}px` } as React.CSSProperties
+"use client"
+
+import { useEffect, useState } from "react"
+
+export const TextSlider: React.FC<{ words: [string, string, string, string] }> = ({ words }) => {
+  const [activeWord, setActiveWord] = useState(0)
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setActiveWord((current) => (current + 1) % words.length)
+    }, 2000)
+
+    return () => window.clearInterval(interval)
+  }, [words.length])
+
   return (
-    <span className="word-container relative inline-block w-[4.5em] align-baseline" style={styles}>
-      {words.map((word, index) => (
-        <span key={word + index} className="word" style={styles}>
-          {word}
-        </span>
-      ))}
+    <span className="inline-block w-[3.6em] align-baseline" aria-live="off">
+      <span key={words[activeWord]} className="footer-word inline-block">
+        {words[activeWord]}
+      </span>
     </span>
   )
 }

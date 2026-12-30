@@ -22,7 +22,7 @@ export const TrafficBarChart: React.FC<{ startValue: number; endValue: number }>
   const maxValue = Math.max(...data.map((d) => d.value))
 
   return (
-    <div className="relative flex h-fit w-full items-end justify-between gap-10 rounded-lg px-8 pb-10">
+    <div className="relative flex h-fit w-full items-end justify-center gap-4 rounded-lg px-2 pb-10 sm:justify-between sm:gap-10 sm:px-8">
       {data.map((item, index) => {
         const barHeight = (item.value / maxValue) * 100
 
@@ -38,13 +38,13 @@ export const TrafficBarChart: React.FC<{ startValue: number; endValue: number }>
                 delay: 0.8 + index * 0.2,
                 ease: [0.2, 0.65, 0.3, 0.9],
               }}
-              className="mb-2 text-lg font-medium text-slate-700"
+              className="mb-2 text-center text-sm font-medium text-slate-700 sm:text-lg"
             >
               {item.value.toLocaleString()}/mo
             </MotionDiv>
 
             {/* Animated Bar */}
-            <div className="relative h-66 w-20 rounded-lg border border-gray-300 bg-gray-200 shadow-lg">
+            <div className="relative h-66 w-14 rounded-lg border border-gray-300 bg-gray-200 shadow-lg sm:w-20">
               <MotionDiv
                 initial={{ height: 0 }}
                 whileInView={{ height: `${barHeight - 5}%` }}
@@ -70,7 +70,7 @@ export const TrafficBarChart: React.FC<{ startValue: number; endValue: number }>
                 delay: 0.5 + index * 0.2,
                 ease: [0.2, 0.65, 0.3, 0.9],
               }}
-              className="mt-3 text-center text-xs text-nowrap text-slate-600 uppercase"
+              className="mt-3 text-center text-[10px] text-nowrap text-slate-600 uppercase sm:text-xs"
             >
               {item.label}
             </MotionDiv>

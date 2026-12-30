@@ -13,13 +13,13 @@ export const AboutSectionV2 = ({ className = "", locale = "fr" }: { className?: 
     <section id="about-issa-migan" className={clsx("border-y border-gray-200 bg-white", className)}>
       <div className="inside-container relative z-2">
         {/* HEADLINE */}
-        <AnimatedH2>
+        <AnimatedH2 className="text-center md:text-left">
           <span className="text-slate-500">{locale === "en" ? "About" : "À propos de"}</span>
           <br />
           Issa MIGAN
         </AnimatedH2>
         <Typography as="article" size="lg" className="flow-root space-y-8 text-slate-500">
-          <div className="mb-8 w-full max-w-64 md:float-left md:mr-10 md:mb-5 md:w-[38%] md:max-w-none">
+          <div className="mx-auto mb-8 w-full max-w-64 md:float-left md:mr-10 md:mb-5 md:ml-0 md:w-[38%] md:max-w-none">
             <ImageReveal
               src={profilePhoto}
               alt="Issa MIGAN"

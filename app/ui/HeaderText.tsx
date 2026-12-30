@@ -10,8 +10,8 @@ interface HeaderTextProps {
 
 export const HeaderText: React.FC<HeaderTextProps> = ({ title, titleHighlight, description, className }) => {
   return (
-    <div className={"flex flex-col gap-6 md:flex-row md:items-center md:gap-12 " + className}>
-      <AnimatedH2 className="[flex:1_0_0px]">
+    <div className={"flex flex-col items-center gap-6 text-center md:flex-row md:items-center md:gap-12 md:text-left " + className}>
+      <AnimatedH2 className="w-full text-center md:[flex:1_0_0px] md:text-left">
         {title}
         {titleHighlight && (
           <>
@@ -21,7 +21,7 @@ export const HeaderText: React.FC<HeaderTextProps> = ({ title, titleHighlight, d
         )}
       </AnimatedH2>
       {description && (
-        <Typography as="div" size="lg" className="max-w-md [flex:0.5_0_0px]">
+        <Typography as="div" size="lg" className="max-w-md text-center md:[flex:0.5_0_0px] md:text-left">
           {description}
         </Typography>
       )}

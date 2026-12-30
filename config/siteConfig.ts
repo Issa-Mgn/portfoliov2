@@ -7,7 +7,7 @@ export const SITE_CONFIG = {
   siteName: "Issa MIGAN",
   keywords: ["Issa MIGAN", "Développeur FullStack", "React", "React Native", "Node.js", "Cotonou", "Bénin", "Web Developer", "Mobile Developer"],
   ogImage: "/assets/bg-home-poster-optimized.webp",
-  logo: "/serbyte-logo.png",
+  logo: "/issa-migan-logo.png",
 } as const
 
 export const SITE_NAP = {
@@ -36,7 +36,7 @@ export const SITE_NAP = {
     whatsapp: "https://wa.me/2290156103458",
     instagram: "https://www.instagram.com/issamigan",
   } as const,
-  logo: "/serbyte-logo.png",
+  logo: "/issa-migan-logo.png",
   favicon: "/favicon.ico",
   images: [],
 } as const

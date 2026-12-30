@@ -215,6 +215,6 @@ export const siteGraph = {
       inLanguage: "fr",
     },
     { "@type": "ImageObject", "@id": `${SITE}#headshot`, url: `${SITE}/profile.webp` },
-    { "@type": "ImageObject", "@id": `${SITE}#logo`, url: `${SITE}/serbyte-logo.png` },
+    { "@type": "ImageObject", "@id": `${SITE}#logo`, url: `${SITE}/issa-migan-logo.png` },
   ],
 }

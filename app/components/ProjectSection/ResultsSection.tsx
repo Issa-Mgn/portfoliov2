@@ -18,7 +18,7 @@ export const ResultsSection: React.FC<ResultsSectionProps> = ({ phases, locale =
 
         <div className="grid gap-4 md:grid-cols-3 md:gap-5">
           {phases.map((phase, index) => (
-            <article key={phase.id} className="group flex min-h-64 flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-lg md:p-7">
+            <article key={phase.id} className="group flex min-h-64 flex-col justify-between rounded-2xl border border-gray-200 bg-white p-6 text-center transition duration-300 hover:-translate-y-1 hover:shadow-lg md:p-7 md:text-left">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium tracking-[0.16em] text-slate-400">{String(index + 1).padStart(2, "0")}</span>
                 <span className="h-px w-10 bg-slate-200 transition-all duration-300 group-hover:w-16 group-hover:bg-slate-500" />

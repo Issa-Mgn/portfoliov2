@@ -9,7 +9,7 @@ export const ProjectsSection: React.FC<{ locale?: "fr" | "en" }> = ({ locale = "
   return (
     <section className="inside-container bg-white">
       {/* overlay heading */}
-      <div className="pointer-events-none relative z-5 mix-blend-exclusion">
+      <div className="pointer-events-none relative z-5 mix-blend-exclusion max-sm:flex max-sm:justify-center max-sm:text-center">
         <AnimatedText
           text={locale === "en" ? "Selected projects" : "Projets récents"}
           margin={200}

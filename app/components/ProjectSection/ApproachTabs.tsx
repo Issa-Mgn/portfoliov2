@@ -77,15 +77,15 @@ export const ApproachTabs: React.FC<{ phases: Phase[] }> = ({ phases }) => {
               <button
                 key={phase.id}
                 onClick={() => setPhase(phaseId)}
-                className={`group relative rounded-xl p-4 text-center shadow-inner shadow-slate-900/20 transition-all duration-500 sm:p-2 ${tw} `}
+                className={`group relative min-w-0 rounded-xl p-1.5 text-center shadow-inner shadow-slate-900/20 transition-all duration-500 sm:p-2 md:p-3 ${tw} `}
               >
                 <div className="absolute inset-0 z-0 rounded-xl border border-slate-300" />
                 <div className="flex flex-col items-center gap-1">
                   <div className="z-1">
-                    <Image src={phase.icon} alt={phase.title} width={50} height={50} />
+                    <Image src={phase.icon} alt={phase.title} width={50} height={50} className="max-sm:h-8 max-sm:w-8" />
                     <span className="text-xs font-semibold text-nowrap max-sm:hidden">Phase {phase.id}</span>
                   </div>
-                  <span className="z-1 text-xs leading-tight opacity-75 sm:text-nowrap">{phase.title}</span>
+                  <span className="z-1 text-[10px] leading-tight opacity-75 sm:text-xs sm:text-nowrap">{phase.title}</span>
                 </div>
               </button>
             )
@@ -107,7 +107,7 @@ export const ApproachTabs: React.FC<{ phases: Phase[] }> = ({ phases }) => {
               className={`pointer-events-none absolute inset-0 grid translate-x-5 grid-cols-1 items-start gap-4 opacity-0 transition-all duration-300 ease-in-out md:gap-12 lg:grid-cols-2 ${tw} ${animation}`}
             >
               {/* Left */}
-              <div className="space-y-2 md:space-y-4">
+              <div className="space-y-2 text-center md:text-left md:space-y-4">
                 <div className="flex items-center gap-4 max-sm:justify-center">
                   <Image src={phase.icon} alt={phase.title} width={100} height={100} className="max-sm:h-20 max-sm:w-20" />
                   <div>

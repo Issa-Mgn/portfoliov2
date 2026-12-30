@@ -46,7 +46,7 @@ export const HeroV2 = ({ locale = "fr" }: { locale?: "fr" | "en" }) => {
         </div>
 
         {/* Don't remove this span */}
-        <span data-stack-target-id className="xs:ml-[8%] [flex:1 _0_0px] xs:mt-20 mt-24 ml-[4%] h-1 w-2 sm:mt-11 xl:ml-[16%]" />
+        <span data-stack-target-id className="xs:ml-[8%] [flex:1_0_0px] xs:mt-20 mt-24 ml-[4%] h-1 w-2 sm:mt-11 xl:ml-[16%]" />
         <HeroScrollClick />
 
         {/* subtle background ellipse */}
