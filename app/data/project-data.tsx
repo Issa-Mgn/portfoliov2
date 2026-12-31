@@ -168,6 +168,33 @@ export const okaz: ProjectData = {
   review: defaultReview,
 }
 
+// ─── PORTFOLIOV1 ───────────────────────────────────────────────────────────────
+export const portfoliov1: ProjectData = {
+  slug: "portfoliov1",
+  hero: {
+    title: "Portfolio v1 — Ancienne version de mon portfolio",
+    client: "Projet Personnel",
+    year: "2023",
+    description: "Ancienne version de mon portfolio personnel développé avec React et Next.js, présentant mes projets et compétences en développement web et mobile.",
+    categories: ["React", "Next.js", "Portfolio"],
+    link: "https://issa.is-a.dev/",
+  },
+  beforeAfter: {
+    heroBefore: "/assets/portfoliov1/after-before.webp",
+    heroBeforeMobile: "/assets/portfoliov1/after-before.webp",
+    heroAfter: "/assets/portfoliov1/after-before.webp",
+    beforeAltText: "Portfolio v1 - Avant",
+    beforeMobileAltText: "Portfolio v1 - Avant mobile",
+    afterAltText: "Portfolio v1 - Après",
+  },
+  phases: makePhases("portfoliov1",
+    ["Design & Planning", "Interface design et planification des fonctionnalités", "Création de l'arborescence et des maquettes."],
+    ["Development", "Code & implémentation", "Développement avec React, Next.js et Tailwind CSS."],
+    ["Deployment", "Mise en ligne", "Déploiement sur Vercel/Netlify."],
+  ),
+  review: defaultReview,
+}
+
 // ─── GETCOMMAND ───────────────────────────────────────────────────────────────
 export const getcommand: ProjectData = {
   slug: "getcommand",
@@ -231,7 +258,7 @@ export const generatemycv: ProjectData = {
     year: "2024",
     description: "Application web développée en React et Vite permettant aux utilisateurs de créer facilement des curriculum vitae professionnels avec export direct au format PDF. Interface intuitive guidant l'utilisateur à travers les différentes sections du CV, avec une génération de document final soignée et prête à l'emploi.",
     categories: ["React", "Vite", "PDF", "Netlify", "Projet de Groupe"],
-    link: "https://generatemycv.netlify.app",
+    link: "https://generate-my-cv.netlify.app",
   },
   beforeAfter: {
     heroBefore: "/assets/generatemycv/after-before.webp",
@@ -635,7 +662,7 @@ export const automedicsKirkland = writedin
 export const iao = mike
 
 export const ALL_PROJECT_DATA: Record<string, ProjectData> = {
-  monitor, lotusbusiness, writedin, mike, okaz, getcommand, lefocus, generatemycv, educme, connect, shopeat,
+  monitor, lotusbusiness, writedin, mike, okaz, portfoliov1, getcommand, lefocus, generatemycv, educme, connect, shopeat,
   "get-here": getHere,
   vitiligocommunity, bodybloom, docfusion, youandme, todolist, emilien, marketplace, iglive,
   bespoke, automedics: automedicsKirkland, "iron-and-oak": iao,

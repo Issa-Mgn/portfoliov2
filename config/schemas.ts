@@ -20,6 +20,13 @@ const projectsData: ProjectItem[] = [
     type: "WebApplication",
   },
   {
+    name: "Portfolio v1",
+    url: SITE_SLUGS.projectLinks.portfoliov1,
+    date: "2023-01-01",
+    description: "Ancienne version du portfolio personnel avec projets web et mobile",
+    type: "WebSite",
+  },
+  {
     name: "Lotus Business",
     url: SITE_SLUGS.projectLinks.lotusbusiness,
     date: "2024-09-01",

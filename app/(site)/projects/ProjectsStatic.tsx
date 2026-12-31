@@ -24,6 +24,7 @@ import todolistPreview from "@/app/images/todolist.webp"
 import emilienPreview from "@/app/images/emilien.webp"
 import marketplacePreview from "@/app/images/marketplace.webp"
 import iglivePreview from "@/app/images/iglive.webp"
+import portfoliov1Preview from "@/app/images/portfoliov1.webp"
 import monitorPreview from "@/app/images/monitor.webp"
 
 type StaticProject = {
@@ -46,6 +47,7 @@ const ENGLISH_PROJECT_TYPES: Record<string, string> = {
   "get-here": "Website · E-commerce",
   mike: "Web app · AI analysis",
   okaz: "Mobile app · Carpooling",
+  portfoliov1: "Website · Portfolio",
   getcommand: "Developer tool",
   lefocus: "News platform",
   generatemycv: "Productivity · Web app",
@@ -138,6 +140,18 @@ const RECENT_PROJECTS: StaticProject[] = [
 ]
 
 const SITE_PROJECTS: StaticProject[] = [
+  {
+    id: "portfoliov1",
+    src: portfoliov1Preview,
+    alt: "Portfolio v1",
+    color: "#1a1a1a",
+    type: "Site · Portfolio",
+    text: "Voir le projet",
+    dataText: "Voir le projet",
+    href: SITE_SLUGS.projectLinks.portfoliov1,
+    isExternal: false,
+    ariaLabel: "Voir Portfolio v1",
+  },
   {
     id: "getcommand",
     src: getcommandPreview,
